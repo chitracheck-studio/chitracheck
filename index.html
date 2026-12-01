@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChitraCheck - Cute Anime Art Studio & Sketch Checker</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #FFFDF7;
+      --card-bg: #FFFFFF;
+      --primary: #FF6B4A;
+      --primary-dark: #D94E30;
+      --secondary: #3B82F6;
+      --secondary-dark: #2563EB;
+      --purple: #8B5CF6;
+      --purple-dark: #6D28D9;
+      --green: #22C55E;
+      --green-dark: #16A34A;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+    body {
+      background-color: var(--bg-color);
+      background-image: radial-gradient(#E2E8F0 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 14px 50px 14px;
+    }
+    .top-bar { width: 100%; max-width: 560px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .brand-logo { font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 700; color: var(--primary); }
+    .top-controls { display: flex; gap: 6px; align-items: center; }
+    .stat-badge { background: #FEF9C3; border: 2px solid #FDE047; padding: 4px 10px; border-radius: 12px; font-weight: 800; font-size: 12px; color: #854D0E; }
+    .lang-pill { background: #FFF; border: 2px solid var(--border); border-bottom: 4px solid var(--border); padding: 5px 10px; border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .app-card { background: var(--card-bg); border: 3px solid var(--border); border-bottom: 8px solid var(--border); border-radius: 28px; width: 100%; max-width: 560px; padding: 24px 18px; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,0.05); }
+    .mascot-box { display: inline-block; margin-bottom: 8px; animation: floatBounce 2.2s ease-in-out infinite; }
+    @keyframes floatBounce { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+    .speech-bubble { background: #F8FAFC; border: 2.5px solid #CBD5E1; border-radius: 20px; padding: 12px 16px; margin: 0 auto 18px auto; font-family: 'Fredoka', sans-serif; font-size: 16px; font-weight: 600; line-height: 1.4; box-shadow: 0 4px 0 #E2E8F0; }
+
+        .btn-3d { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 16px; margin-bottom: 10px; border: none; border-radius: 16px; font-family: 'Fredoka', sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #FFF; border-bottom: 5px solid var(--primary-dark); }
+    .btn-secondary { background: var(--secondary); color: #FFF; border-bottom: 5px solid var(--secondary-dark); }
+    .btn-purple { background: var(--purple); color: #FFF; border-bottom: 5px solid var(--purple-dark); }
+    .btn-green { background: var(--green); color: #FFF; border-bottom: 5px solid var(--green-dark); }
+    .btn-outline { background: #FFF; color: var(--text-main); border: 2.5px solid var(--border); border-bottom: 5px solid var(--border); }
+    .btn-3d:active { transform: translateY(3px); border-bottom-width: 2px; }
+    .input-box { width: 100%; padding: 13px 16px; font-size: 16px; font-weight: 700; border: 3px solid var(--border); border-radius: 16px; margin-bottom: 14px; text-align: center; outline: none; }
+    .role-grid, .upload-grid, .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .role-card, .upload-box, .mode-card { background: #F8FAFC; border: 2.5px solid var(--border); border-bottom: 5px solid var(--border); border-radius: 18px; padding: 12px 8px; cursor: pointer; font-weight: 800; font-size: 13px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .upload-box { border-style: dashed; min-height: 115px; }
+    .role-card.selected { background: #EFF6FF; border-color: var(--secondary); border-bottom-color: var(--secondary-dark); color: var(--secondary-dark); }
+    .upload-box img { width: 100%; height: 100px; object-fit: cover; border-radius: 12px; margin-bottom: 4px; }
+    .duo-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 14px 0; }
+    .duo-card { border-radius: 18px; padding: 10px 6px; border: 2.5px solid; text-align: center; background: #FFF; }
+    .duo-purple { border-color: #C084FC; background: #FAF5FF; color: #7E22CE; }
+    .duo-blue { border-color: #60A5FA; background: #EFF6FF; color: #1D4ED8; }
+    .duo-pink { border-color: #F472B6; background: #FDF2F8; color: #BE185D; }
+    .duo-val { font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 700; margin-top: 4px; }
+    .canvas-stage { width: 100%; max-width: 310px; margin: 12px auto; border-radius: 18px; overflow: hidden; border: 3px solid var(--border); background: #0F172A; }
+    canvas { display: block; width: 100%; height: auto; }
+    .palette-row { display: flex; justify-content: center; gap: 10px; margin: 12px 0; }
+    .num-swatch { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #1E293B; font-family: 'Fredoka', sans-serif; font-size: 16px; font-weight: 700; color: #FFF; text-shadow: 0 1px 2px #000; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .num-swatch.active { transform: scale(1.18); box-shadow: 0 0 0 4px #FACC15; }
+    .slider-box { background: #F8FAFC; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--border); margin-bottom: 14px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .learn-section { margin-top: 20px; padding-top: 16px; border-top: 2.5px dashed var(--border); text-align: left; }
+    .video-card { display: flex; align-items: center; gap: 10px; background: #F8FAFC; border: 2px solid var(--border); border-bottom: 4px solid var(--border); border-radius: 14px; padding: 10px; margin-top: 8px; text-decoration: none; color: var(--text-main); font-weight: 800; font-size: 13px; }
+    .footer-links { margin-top: 20px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .footer-btn { background: #FFF; border: 2px solid var(--border); padding: 6px 10px; border-radius: 12px; font-size: 12px; font-weight: 800; color: var(--text-muted); cursor: pointer; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
+    .modal-card { background: #FFF; border-radius: 24px; max-width: 420px; width: 100%; padding: 22px; text-align: center; border: 3px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    .founder-img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); margin-bottom: 8px; background: #FEF3C7; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+
+  <body>
+  <div class="top-bar">
+    <div class="brand-logo">🎨 ChitraCheck</div>
+    <div class="top-controls">
+      <div class="stat-badge hidden" id="coinBadge">⭐ 10</div>
+      <div class="stat-badge hidden" id="streakBadge">🔥 x1</div>
+      <button class="lang-pill" onclick="toggleSound()" id="soundBtn">🔊</button>
+      <button class="lang-pill hidden" onclick="showLangScreen()" id="quickLangBtn">🌍</button>
+    </div>
+  </div>
+  <div class="app-card">
+    <div class="mascot-box">
+      <svg width="84" height="84" viewBox="0 0 100 100" fill="none">
+        <path d="M26 36L20 14L42 26Z" fill="#FFEDD5" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M74 36L80 14L58 26Z" fill="#FFEDD5" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M27 32L24 20L36 27Z" fill="#FB7185"/>
+        <path d="M73 32L76 20L64 27Z" fill="#FB7185"/>
+        <circle cx="50" cy="54" r="30" fill="#FFF7ED" stroke="#1E293B" stroke-width="3.5"/>
+        <ellipse cx="39" cy="52" rx="5" ry="6.5" fill="#1E293B"/>
+        <ellipse cx="61" cy="52" rx="5" ry="6.5" fill="#1E293B"/>
+        <circle cx="37.5" cy="49.5" r="2" fill="#FFFFFF"/>
+        <circle cx="59.5" cy="49.5" r="2" fill="#FFFFFF"/>
+        <circle cx="32" cy="60" r="3.5" fill="#FB7185" opacity="0.65"/>
+        <circle cx="68" cy="60" r="3.5" fill="#FB7185" opacity="0.65"/>
+        <path d="M47 59L50 62L53 59" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M44 65C47 68 53 68 56 65" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M35 24C42 15 62 15 68 25C62 29 40 29 35 24Z" fill="#FF6B4A" stroke="#1E293B" stroke-width="3"/>
+      </svg>
+    </div>
+
+    <!-- SCREEN 1: 18+ WORLD LANGUAGES -->
+    <div id="screen-lang">
+      <div class="speech-bubble">Meow! Choose your language to start! 🌍<br><span style="font-size:13px; color:#64748B;">शुरू करने के लिए अपनी भाषा चुनें!</span></div>
+      <button class="btn-3d btn-primary" onclick="selectLanguage('en')">🇺🇸 English (Global)</button>
+      <button class="btn-3d btn-secondary" onclick="selectLanguage('hi')">🇮🇳 हिंदी (Hindi)</button>
+      <button class="btn-3d btn-purple" onclick="toggleMoreLangs()">🌍 More Languages (18+ World Languages)</button>
+      <div id="more-lang-box" class="hidden" style="margin-top:10px; background:#F8FAFC; padding:12px; border-radius:16px; border:2px solid var(--border);">
+        <select id="globalLangSelect" class="input-box" style="margin-bottom:10px; padding:10px;" onchange="applyGlobalLang(this.value)">
+          <option value="en">🌐 Select Any World Language...</option>
+          <option value="es">🇪🇸 Español (Spanish)</option>
+          <option value="fr">🇫🇷 Français (French)</option>
+          <option value="ja">🇯🇵 日本語 (Japanese)</option>
+          <option value="ko">🇰🇷 한국어 (Korean)</option>
+          <option value="ar">🇸🇦 العربية (Arabic)</option>
+          <option value="de">🇩🇪 Deutsch (German)</option>
+          <option value="pt">🇵🇹 Português (Portuguese)</option>
+          <option value="ru">🇷🇺 Русский (Russian)</option>
+          <option value="it">🇮🇹 Italiano (Italian)</option>
+          <option value="zh-CN">🇨🇳 中文 (Chinese)</option>
+          <option value="tr">🇹🇷 Türkçe (Turkish)</option>
+          <option value="id">🇮🇩 Bahasa Indonesia (Indonesian)</option>
+          <option value="vi">🇻🇳 Tiếng Việt (Vietnamese)</option>
+          <option value="th">🇹🇭 ไทย (Thai)</option>
+          <option value="nl">🇳🇱 Nederlands (Dutch)</option>
+          <option value="mr">🇮🇳 मराठी (Marathi)</option>
+          <option value="bn">🇮🇳 বাংলা (Bengali)</option>
+          <option value="ta">🇮🇳 தமிழ் (Tamil)</option>
+        </select>
+        <div id="google_translate_element"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: NAME & ROLE -->
+    <div id="screen-profile" class="hidden">
+      <div class="speech-bubble" id="bubble-ask-name">Hey Buddy! What's your name? ✨</div>
+      <input type="text" id="userNameInput" class="input-box" placeholder="Enter your name..." maxlength="20" />
+      <div class="role-grid">
+        <div class="role-card selected" id="role-student" onclick="selectRole('student')">🎒 <span id="txt-student">Student</span></div>
+        <div class="role-card" id="role-artist" onclick="selectRole('artist')">🎨 <span id="txt-artist">Artist</span></div>
+      </div>
+      <button class="btn-3d btn-green" onclick="goToHub()" id="btn-continue">Let's Go! 🚀</button>
+    </div>
+
+        <!-- SCREEN 3: 4-MODE FUN ART HUB -->
+    <div id="screen-hub" class="hidden">
+      <div class="speech-bubble" id="bubble-welcome">Meow! Welcome to ChitraCheck Studio! 🎨</div>
+      <div class="mode-grid">
+        <div class="mode-card" style="background:#FFF7ED; border-color:#FDBA74;" onclick="openMode('checker')">
+          <span style="font-size:28px; margin-bottom:4px;">🔍</span>
+          <span id="m-check">Check Accuracy</span>
+        </div>
+        <div class="mode-card" style="background:#EFF6FF; border-color:#93C5FD;" onclick="openMode('colornum')">
+          <span style="font-size:28px; margin-bottom:4px;">🎨</span>
+          <span id="m-color">Color by Number</span>
+        </div>
+        <div class="mode-card" style="background:#F5F3FF; border-color:#C4B5FD;" onclick="openMode('stepdraw')">
+          <span style="font-size:28px; margin-bottom:4px;">✏️</span>
+          <span id="m-step">1→2→3 Tutorial</span>
+        </div>
+        <div class="mode-card" style="background:#FEFCE8; border-color:#FDE047;" onclick="spinArtWheel()">
+          <span style="font-size:28px; margin-bottom:4px;">🎡</span>
+          <span id="m-spin">Daily Spin & Win</span>
+        </div>
+      </div>
+      <div id="spin-result-box" class="hidden" style="background:#FEF9C3; border:2px solid #FACC15; border-radius:16px; padding:10px; margin-bottom:14px; font-weight:800; font-size:13px; color:#854D0E;"></div>
+    </div>
+
+    <!-- MODE A: ACCURACY CHECKER STUDIO -->
+    <div id="screen-checker" class="hidden">
+      <div class="speech-bubble" id="bubble-checker">Upload Original Photo & Your Sketch! 📸</div>
+      <div class="upload-grid">
+        <label class="upload-box"><input type="file" accept="image/*" class="hidden" onchange="loadImage(event, 'ref')" /><div id="preview-ref"><div style="font-size:26px; margin-bottom:4px;">🖼️</div><span id="lbl-ref">1. Original Photo</span></div></label>
+        <label class="upload-box"><input type="file" accept="image/*" capture="environment" class="hidden" onchange="loadImage(event, 'draw')" /><div id="preview-draw"><div style="font-size:26px; margin-bottom:4px;">📸</div><span id="lbl-draw">2. Your Sketch</span></div></label>
+      </div>
+      <button class="btn-3d btn-primary" onclick="analyzeDrawing()" id="btn-analyze">⚡ Check My Drawing</button>
+      <button class="btn-3d btn-outline" onclick="goToHub()">⬅️ Back to Studio</button>
+    </div>
+
+    <!-- MODE B: COLOR BY NUMBER -->
+    <div id="screen-colornum" class="hidden">
+      <div class="speech-bubble" id="bubble-color">Pick a number below & tap matching boxes! 🎨</div>
+      <div class="palette-row" id="colorPalette">
+        <button class="num-swatch active" style="background:#FF6B4A;" onclick="selectPaintNum(1, '#FF6B4A', this)">1</button>
+        <button class="num-swatch" style="background:#FACC15; color:#1E293B; text-shadow:none;" onclick="selectPaintNum(2, '#FACC15', this)">2</button>
+        <button class="num-swatch" style="background:#3B82F6;" onclick="selectPaintNum(3, '#3B82F6', this)">3</button>
+        <button class="num-swatch" style="background:#22C55E;" onclick="selectPaintNum(4, '#22C55E', this)">4</button>
+      </div>
+      <div class="canvas-stage" style="background:#FFF;"><canvas id="colorNumCanvas" width="280" height="280" onclick="handleColorTap(event)"></canvas></div>
+      <button class="btn-3d btn-green" onclick="initColorByNumber()">🔄 Reset Drawing</button>
+      <button class="btn-3d btn-outline" onclick="goToHub()">⬅️ Back to Studio</button>
+    </div>
+
+    <!-- MODE C: 1->2->3 STEP BY STEP TUTORIAL -->
+    <div id="screen-stepdraw" class="hidden">
+      <div class="speech-bubble" id="bubble-step">Follow Step 1 → 2 → 3 → 4 on your paper! ✏️</div>
+      <div class="canvas-stage" style="background:#FFF;"><canvas id="stepDrawCanvas" width="280" height="280"></canvas></div>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <button class="btn-3d btn-secondary" onclick="changeStep(-1)">⬅️ Prev</button>
+        <button class="btn-3d btn-primary" onclick="changeStep(1)">Next Step ➡️</button>
+      </div>
+      <button class="btn-3d btn-outline" onclick="goToHub()">⬅️ Back to Studio</button>
+    </div> 
+        <!-- SCREEN 4: DUOLINGO STYLE 3-CARD CELEBRATION & REVENUE -->
+    <div id="screen-result" class="hidden">
+      <div class="speech-bubble" id="bubble-result">Purr-fect! You're on an Art Combo! 🎉</div>
+      
+      <!-- 3 COLORFUL DRAWING CARDS -->
+      <div class="duo-cards">
+        <div class="duo-card duo-purple">
+          <div style="font-size:11px; font-weight:800;" id="c-acc">⚡ ACCURACY</div>
+          <div class="duo-val" id="score-text">88%</div>
+        </div>
+        <div class="duo-card duo-blue">
+          <div style="font-size:11px; font-weight:800;" id="c-combo">🎯 COMBO</div>
+          <div class="duo-val" id="combo-text">x2</div>
+        </div>
+        <div class="duo-card duo-pink">
+          <div style="font-size:11px; font-weight:800;" id="c-vibe">💖 ART VIBE</div>
+          <div class="duo-val" id="vibe-text" style="font-size:16px; margin-top:7px;">Cute! 💖</div>
+        </div>
+      </div>
+
+      <div class="canvas-stage"><canvas id="resultCanvas" width="300" height="300"></canvas></div>
+      <div class="slider-box">
+        <label style="font-size:12px; font-weight:800; display:block; margin-bottom:4px;" id="lbl-slider">👻 Ghost Overlay Slider (Compare)</label>
+        <input type="range" min="0" max="100" value="45" id="overlayRange" oninput="renderComparison()" />
+      </div>
+
+      <button class="btn-3d btn-green" onclick="downloadReportCard()" id="btn-download">📥 Claim Points & Report Card</button>
+      <button class="btn-3d btn-secondary" onclick="shareChallenge()" id="btn-share">🚀 Challenge a Friend on WhatsApp</button>
+      <button class="btn-3d btn-outline" onclick="goToHub()" id="btn-back">🎨 Back to Studio Hub</button>
+
+      <!-- REVENUE 1 & 2: AMAZON KDP BOOK & SUPPLIES -->
+      <div class="learn-section">
+        <div style="font-family:'Fredoka',sans-serif; font-size:15px;" id="lbl-shop">📚 Official Sketchbook & Art Supplies</div>
+        <a href="https://amazon.in" target="_blank" id="link-kdp-book" class="video-card" style="background:#FEFCE8; border-color:#FDE047;">
+          <span style="font-size:22px;">📖</span>
+          <span id="txt-book">Official ChitraCheck Practice Book (Amazon)</span>
+        </a>
+        <a href="https://amazon.in/s?k=drawing+pencils+and+sketchbook" target="_blank" id="link-art-kit" class="video-card">
+          <span style="font-size:22px;">✏️</span>
+          <span id="txt-kit">Best Sketching Pencils & Paper Kit</span>
+        </a>
+      </div>
+
+      <!-- REVENUE 3: YOUTUBE CREATOR TUTORIALS -->
+      <div class="learn-section">
+        <div style="font-family:'Fredoka',sans-serif; font-size:15px;" id="lbl-learn">📺 Pro YouTube Artist Tutorials</div>
+        <a href="https://youtube.com" target="_blank" id="link-yt-1" class="video-card">
+          <span style="font-size:22px;">▶️</span>
+          <span id="vid-1">How to Draw Cute Anime Characters (Step-by-Step)</span>
+        </a>
+        <a href="https://youtube.com" target="_blank" id="link-yt-2" class="video-card">
+          <span style="font-size:22px;">▶️</span>
+          <span id="vid-2">Shading & Outline Secrets for Beginners</span>
+        </a>
+      </div>
+
+      <!-- REVENUE 4: GOOGLE ADSENSE SLOT (HIDDEN UNTIL APPROVED) -->
+      <div id="adsense-slot" class="hidden" style="margin-top:16px; padding:10px; border-radius:14px; background:#F8FAFC; border:1.5px dashed #CBD5E1; font-size:11px; color:#94A3B8;">
+        <!-- Paste Google AdSense Code Here -->
+      </div>
+    </div>
+
+    <!-- FOOTER: ABOUT FOUNDER, PRIVACY POLICY & CONTACT US -->
+    <div class="footer-links">
+      <button class="footer-btn" onclick="openModal('founder')">✨ About Founder</button>
+      <button class="footer-btn" onclick="openModal('privacy')">🔒 Privacy Policy</button>
+      <button class="footer-btn" onclick="openModal('contact')">📩 Contact Us</button>
+    </div>
+  </div>
+      <!-- POPUP MODAL (FOUNDER, PRIVACY & CONTACT FORM) -->
+  <div id="infoModal" class="modal-overlay hidden" onclick="closeModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div id="modalContent"></div>
+      <button class="btn-3d btn-primary" style="margin-top:14px; margin-bottom:0;" onclick="forceCloseModal()">Close ✖️</button>
+    </div>
+  </div>
+
+  <!-- GOOGLE TRANSLATE ENGINE FOR 18+ WORLD LANGUAGES -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({pageLanguage: 'en', autoDisplay: false}, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="//://google.com"></script>
+
+  <script>
+    // ==========================================
+    // 1. EASY ADMIN & REVENUE CONTROL (EDIT ANYTIME)
+    // ==========================================
+    const ADMIN_CONFIG = {
+      founderName: "Ved Prakash Garg",
+      founderRole: "Founder & Creator • Your Art Buddy",
+      founderCountry: "India 🇮🇳",
+      founderPhoto: "founder.jpg",
+      founderStory: "Hey buddy! 👋 I'm Ved Prakash Garg from India 🇮🇳. When I was your age, I loved sketching—but every time I finished a drawing, I used to stare at it and wonder, 'Did I get the eyes right? How close is this to the real picture?' Nobody was around to guide me, and I couldn't find any fun place online to check it. So I built ChitraCheck just for you! Think of me as your art buddy—here you can play daily sketch challenges, color by numbers, learn 1-2-3 tutorials, and spot where to improve without any fear. Keep drawing, you're doing awesome! 🎨✨",
+      contactEmail: "chitracheck.studio@gmail.com", // अपनी नई Gmail यहाँ बदल सकते हैं
+      amazonBookLink: "https://amazon.in", // अपनी Amazon KDP बुक का लिंक यहाँ डालें
+      amazonSuppliesLink: "https://amazon.in/s?k=drawing+pencils+and+sketchbook",
+      youtubeLesson1: "https://youtube.com",
+      youtubeLesson2: "https://youtube.com"
+    };
+
+    document.getElementById('link-kdp-book').href = ADMIN_CONFIG.amazonBookLink;
+    document.getElementById('link-art-kit').href = ADMIN_CONFIG.amazonSuppliesLink;
+    document.getElementById('link-yt-1').href = ADMIN_CONFIG.youtubeLesson1;
+    document.getElementById('link-yt-2').href = ADMIN_CONFIG.youtubeLesson2;
+
+        function openModal(type) {
+      playTone('pop');
+      const box = document.getElementById('modalContent');
+      if (type === 'founder') {
+        box.innerHTML = `<img src="${ADMIN_CONFIG.founderPhoto}" onerror="this.src='https://flaticon.com'" class="founder-img"><h3 style="font-family:'Fredoka',sans-serif;font-size:21px;color:#1E293B;">${ADMIN_CONFIG.founderName}</h3><p style="font-size:13px;font-weight:800;color:#FF6B4A;margin:4px 0;">${ADMIN_CONFIG.founderRole}</p><span style="display:inline-block;background:#EFF6FF;color:#2563EB;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;margin-bottom:10px;">${ADMIN_CONFIG.founderCountry}</span><div style="background:#FFFDF7;border:2px solid #E2E8F0;border-radius:16px;padding:12px;font-size:13.5px;line-height:1.55;color:#334155;text-align:left;">"${ADMIN_CONFIG.founderStory}"</div>`;
+      } else if (type === 'privacy') {
+        box.innerHTML = `<h3 style="font-family:'Fredoka',sans-serif;font-size:20px;margin-bottom:10px;">🔒 Privacy Policy</h3><p style="font-size:13.5px;line-height:1.5;color:#475569;text-align:left;"><b>100% Safe & Private:</b> ChitraCheck processes all your photos and sketches locally inside your own device browser. We never upload, store, or view your personal images on any server.<br><br><b>Affiliate & Ads Disclosure:</b> To keep ChitraCheck 100% free for young artists worldwide, we may recommend helpful art books and supplies via Amazon Affiliate links.</p>`;
+      } else if (type === 'contact') {
+        box.innerHTML = `<h3 style="font-family:'Fredoka',sans-serif;font-size:20px;margin-bottom:8px;">📩 Contact & Partnerships</h3><p style="font-size:13px;color:#475569;margin-bottom:10px;">Want to feature your YouTube art lessons or share feedback?</p><input type="text" id="msgSender" class="input-box" style="margin-bottom:8px;padding:10px;font-size:14px;" placeholder="Your Name..." /><textarea id="msgText" class="input-box" style="margin-bottom:10px;padding:10px;font-size:14px;height:75px;" placeholder="Write your message here..."></textarea><button class="btn-3d btn-green" style="margin-bottom:8px;" onclick="sendContactEmail()">Send Message 🚀</button><div style="font-size:12px;color:#64748B;font-weight:800;">Direct Email: ${ADMIN_CONFIG.contactEmail}</div>`;
+      }
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+    function sendContactEmail() {
+      const name = document.getElementById('msgSender').value.trim() || 'Art Friend';
+      const msg = document.getElementById('msgText').value.trim();
+      if (!msg) return alert('Please write a message first!');
+      window.location.href = `mailto:${ADMIN_CONFIG.contactEmail}?subject=ChitraCheck Message from ${encodeURIComponent(name)}&body=${encodeURIComponent(msg)}`;
+    }
+    function closeModal(e) { if (e.target.id === 'infoModal') forceCloseModal(); }
+    function forceCloseModal() { playTone('pop'); document.getElementById('infoModal').classList.add('hidden'); }
+
+    let soundEnabled = true, audioCtx = null;
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        if (type === 'pop') { osc.type = 'sine'; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(780, now + 0.08); gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09); osc.start(now); osc.stop(now + 0.09); }
+        else if (type === 'welcome') { osc.type = 'triangle'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.12); gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35); osc.start(now); osc.stop(now + 0.35); }
+        else if (type === 'celebrate') { osc.type = 'triangle'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.1); osc.frequency.setValueAtTime(783.99, now + 0.2); osc.frequency.setValueAtTime(1046.5, now + 0.32); gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6); osc.start(now); osc.stop(now + 0.6); }
+      } catch (e) {}
+    }
+    function toggleSound() { soundEnabled = !soundEnabled; document.getElementById('soundBtn').innerText = soundEnabled ? '🔊' : '🔇'; if (soundEnabled) playTone('pop'); }
+
+        const dict = {
+      en: { askName: "Hey Buddy! What's your name? ✨", placeholder: "Enter your name...", student: "Student", artist: "Artist", go: "Let's Go! 🚀", welcome: (n) => `Meow! Welcome ${n}! Choose your fun art mode below! 🎨`, mCheck: "Check Accuracy", mColor: "Color by Number", mStep: "1→2→3 Tutorial", mSpin: "Daily Spin & Win", bChecker: "Upload Original Photo & Your Sketch! 📸", ref: "1. Original Photo", draw: "2. Your Sketch", analyze: "⚡ Check My Drawing", alertName: "Please enter your name first!", alertImgs: "Please upload both photos!", bColor: "Pick a number below & tap matching boxes! 🎨", bStep: "Follow Step 1 → 2 → 3 → 4 on your paper! ✏️", resMsg: (n) => `Purr-fect ${n}! You're on an Art Combo! 🎉`, cAcc: "⚡ ACCURACY", cCombo: "🎯 COMBO", cVibe: "💖 ART VIBE", slider: "👻 Ghost Overlay Slider", download: "📥 Claim Points & Report Card", share: "🚀 Challenge a Friend on WhatsApp", back: "🎨 Back to Studio Hub", shop: "📚 Official Sketchbook & Art Supplies", book: "Official ChitraCheck Practice Book (Amazon)", kit: "Best Sketching Pencils & Paper Kit", learn: "📺 Pro YouTube Artist Tutorials", vid1: "How to Draw Cute Anime Characters", vid2: "Shading & Outline Secrets" },
+      hi: { askName: "नमस्ते दोस्त! आपका शुभ नाम क्या है? ✨", placeholder: "अपना नाम लिखें...", student: "स्टूडेंट (छात्र)", artist: "आर्टिस्ट (कलाकार)", go: "आगे बढ़ें! 🚀", welcome: (n) => `म्याऊं! स्वागत है ${n}! नीचे अपना पसंदीदा मोड चुनें! 🎨`, mCheck: "ड्राइंग चेक करें", mColor: "नंबर से रंग भरें", mStep: "1→2→3 सीखें", mSpin: "डेली स्पिन और इनाम", bChecker: "असली फोटो और अपनी ड्राइंग डालें! 📸", ref: "1. असली फोटो", draw: "2. अपनी ड्राइंग", analyze: "⚡ मेरी ड्राइंग चेक करें", alertName: "कृपया पहले अपना नाम लिखें!", alertImgs: "कृपया दोनों फोटो अपलोड करें!", bColor: "नीचे नंबर चुनें और डिब्बों में रंग भरें! 🎨", bStep: "कागज़ पर Step 1 → 2 → 3 → 4 देखकर बनाएं! ✏️", resMsg: (n) => `कमाल कर दिया ${n}! आप आर्ट कॉम्बो में हैं! 🎉`, cAcc: "⚡ एक्यूरेसी", cCombo: "🎯 कॉम्बो", cVibe: "💖 आर्ट वाइब", slider: "👻 ओवरले स्लाइडर", download: "📥 रिपोर्ट कार्ड और पॉइंट्स लें", share: "🚀 दोस्त को WhatsApp चैलेंज भेजें", back: "🎨 स्टूडियो हब पर जाएं", shop: "📚 ऑफिशियल प्रैक्टिस बुक और आर्ट किट", book: "ChitraCheck प्रैक्टिस बुक (Amazon)", kit: "बेस्ट ड्राइंग पेंसिल और पेपर किट", learn: "📺 प्रो YouTube आर्टिस्ट वीडियो", vid1: "क्यूट एनीमे कैरेक्टर बनाना सीखें", vid2: "पेंसिल आउटलाइन और शेडिंग के तरीके" }
+    };
+
+    let lang = 'en', role = 'student', userName = '', refImg = null, drawImg = null, finalScore = 0, comboCount = 1, starCoins = 10, diffZones = [];
+    function toggleMoreLangs() { playTone('pop'); document.getElementById('more-lang-box').classList.toggle('hidden'); }
+    function applyGlobalLang(code) {
+      if (!code || code === 'en') return selectLanguage('en');
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo) { combo.value = code; combo.dispatchEvent(new Event('change')); }
+      selectLanguage('en');
+    }
+    function showLangScreen() { playTone('pop'); hideAllScreens(); document.getElementById('screen-lang').classList.remove('hidden'); }
+    function selectLanguage(l) { playTone('pop'); lang = l; updateTexts(); hideAllScreens(); document.getElementById('screen-profile').classList.remove('hidden'); document.getElementById('quickLangBtn').classList.remove('hidden'); }
+    function toggleLanguage() { playTone('pop'); lang = lang === 'en' ? 'hi' : 'en'; updateTexts(); }
+    function updateTexts() {
+      const t = dict[lang];
+      document.getElementById('bubble-ask-name').innerText = t.askName; document.getElementById('userNameInput').placeholder = t.placeholder; document.getElementById('txt-student').innerText = t.student; document.getElementById('txt-artist').innerText = t.artist; document.getElementById('btn-continue').innerText = t.go;
+      if (userName) document.getElementById('bubble-welcome').innerText = t.welcome(userName);
+      document.getElementById('m-check').innerText = t.mCheck; document.getElementById('m-color').innerText = t.mColor; document.getElementById('m-step').innerText = t.mStep; document.getElementById('m-spin').innerText = t.mSpin;
+      document.getElementById('bubble-checker').innerText = t.bChecker; if (!refImg) document.getElementById('lbl-ref').innerText = t.ref; if (!drawImg) document.getElementById('lbl-draw').innerText = t.draw; document.getElementById('btn-analyze').innerText = t.analyze;
+      document.getElementById('bubble-color').innerText = t.bColor; document.getElementById('bubble-step').innerText = t.bStep;
+      document.getElementById('c-acc').innerText = t.cAcc; document.getElementById('c-combo').innerText = t.cCombo; document.getElementById('c-vibe').innerText = t.cVibe; document.getElementById('lbl-slider').innerText = t.slider; document.getElementById('btn-download').innerText = t.download; document.getElementById('btn-share').innerText = t.share; document.getElementById('btn-back').innerText = t.back;
+      document.getElementById('lbl-shop').innerText = t.shop; document.getElementById('txt-book').innerText = t.book; document.getElementById('txt-kit').innerText = t.kit; document.getElementById('lbl-learn').innerText = t.learn; document.getElementById('vid-1').innerText = t.vid1; document.getElementById('vid-2').innerText = t.vid2;
+    }
+    function hideAllScreens() { ['screen-lang', 'screen-profile', 'screen-hub', 'screen-checker', 'screen-colornum', 'screen-stepdraw', 'screen-result'].forEach(id => document.getElementById(id).classList.add('hidden')); }
+    function selectRole(r) { playTone('pop'); role = r; document.getElementById('role-student').classList.toggle('selected', r === 'student'); document.getElementById('role-artist').classList.toggle('selected', r === 'artist'); }
+    function goToHub() {
+      if (!userName) { const val = document.getElementById('userNameInput').value.trim(); if (!val) return alert(dict[lang].alertName); userName = val; playTone('welcome'); }
+      updateTexts(); hideAllScreens(); document.getElementById('screen-hub').classList.remove('hidden');
+      document.getElementById('coinBadge').classList.remove('hidden'); document.getElementById('streakBadge').classList.remove('hidden');
+    }
+    function openMode(m) {
+      playTone('pop'); hideAllScreens();
+      if (m === 'checker') document.getElementById('screen-checker').classList.remove('hidden');
+      else if (m === 'colornum') { document.getElementById('screen-colornum').classList.remove('hidden'); initColorByNumber(); }
+      else if (m === 'stepdraw') { document.getElementById('screen-stepdraw').classList.remove('hidden'); drawStepTutorial(); }
+    }
+    function spinArtWheel() {
+      playTone('celebrate');
+      const ideas = lang === 'hi'
+        ? ["🎁 इनाम: +20 ⭐ कॉइन्स! आज का चैलेंज: चश्मा पहने हुए क्यूट बादल बनाओ!", "🎁 इनाम: +15 ⭐ कॉइन्स! आज का चैलेंज: चमकती आँखों वाला छोटा रॉकेट बनाओ!", "🎁 इनाम: +25 ⭐ कॉइन्स! आज का चैलेंज: मुस्कुराता हुआ कपकेक बनाओ!"]
+        : ["🎁 Won +20 ⭐ Coins! Challenge: Draw a cute cloud wearing cool sunglasses!", "🎁 Won +15 ⭐ Coins! Challenge: Sketch a tiny smiling rocket ship!", "🎁 Won +25 ⭐ Coins! Challenge: Draw a happy anime cupcake!"];
+      starCoins += 20; document.getElementById('coinBadge').innerText = `⭐ ${starCoins}`;
+      const box = document.getElementById('spin-result-box'); box.innerText = ideas[Math.floor(Math.random() * ideas.length)]; box.classList.remove('hidden');
+    }
+
+    // COLOR BY NUMBER ENGINE
+    let activeNum = 1, activeHex = '#FF6B4A', gridNums = [], gridFills = [];
+    function selectPaintNum(n, hex, btn) {
+      playTone('pop'); activeNum = n; activeHex = hex;
+      document.querySelectorAll('.num-swatch').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+    }
+    function initColorByNumber() {
+      const pattern = [[3,3,2,2,3,3],[3,1,1,1,1,3],[1,1,2,2,1,1],[1,1,1,1,1,1],[4,1,1,1,1,4],[4,4,4,4,4,4]];
+      gridNums = pattern; gridFills = Array(6).fill().map(() => Array(6).fill('#FFFFFF'));
+      renderColorCanvas();
+    }
+    function renderColorCanvas() {
+      const c = document.getElementById('colorNumCanvas'), ctx = c.getContext('2d'), sz = c.width / 6;
+      ctx.clearRect(0, 0, c.width, c.height); ctx.font = 'bold 18px Fredoka, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (let r = 0; r < 6; r++) {
+        for (let col = 0; col < 6; col++) {
+          ctx.fillStyle = gridFills[r][col]; ctx.fillRect(col * sz, r * sz, sz, sz);
+          ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2; ctx.strokeRect(col * sz, r * sz, sz, sz);
+          if (gridFills[r][col] === '#FFFFFF') { ctx.fillStyle = '#475569'; ctx.fillText(gridNums[r][col], col * sz + sz / 2, r * sz + sz / 2); }
+        }
+      }
+    }
+    function handleColorTap(e) {
+      const c = document.getElementById('colorNumCanvas'), rect = c.getBoundingClientRect(), sz = rect.width / 6;
+      const col = Math.floor((e.clientX - rect.left) / sz), r = Math.floor((e.clientY - rect.top) / sz);
+      if (gridNums[r] && gridNums[r][col] === activeNum) { playTone('pop'); gridFills[r][col] = activeHex; renderColorCanvas(); }
+    }
+
+    // 1->2->3 STEP BY STEP TUTORIAL ENGINE
+    let curStep = 1;
+    function changeStep(d) { playTone('pop'); curStep = Math.min(4, Math.max(1, curStep + d)); drawStepTutorial(); }
+    function drawStepTutorial() {
+      const c = document.getElementById('stepDrawCanvas'), ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height); ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.fillStyle = '#FF6B4A'; ctx.font = 'bold 18px Fredoka, sans-serif'; ctx.fillText(`Step ${curStep} of 4`, 20, 30);
+      if (curStep >= 1) { ctx.beginPath(); ctx.arc(140, 150, 70, 0, Math.PI * 2); ctx.stroke(); }
+      if (curStep >= 2) { ctx.beginPath(); ctx.moveTo(85, 100); ctx.lineTo(75, 55); ctx.lineTo(115, 85); ctx.moveTo(195, 100); ctx.lineTo(205, 55); ctx.lineTo(165, 85); ctx.stroke(); }
+      if (curStep >= 3) { ctx.fillStyle = '#1E293B'; ctx.beginPath(); ctx.arc(115, 145, 9, 0, Math.PI * 2); ctx.arc(165, 145, 9, 0, Math.PI * 2); ctx.fill(); }
+      if (curStep >= 4) { ctx.beginPath(); ctx.arc(140, 165, 16, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke(); }
+    }
+
+    // ACCURACY CHECKER & DUOLINGO 3-CARD RESULT
+    function loadImage(event, type) {
+      const file = event.target.files[0]; if (!file) return; playTone('pop');
+      const reader = new FileReader();
+      reader.onload = function(e) { const img = new Image(); img.onload = function() { if (type === 'ref') { refImg = img; document.getElementById('preview-ref').innerHTML = `<img src="${e.target.result}"><span>✅</span>`; } else { drawImg = img; document.getElementById('preview-draw').innerHTML = `<img src="${e.target.result}"><span>✅</span>`; } }; img.src = e.target.result; };
+      reader.readAsDataURL(file);
+    }
+    function analyzeDrawing() {
+      if (!refImg || !drawImg) return alert(dict[lang].alertImgs); playTone('celebrate');
+      const size = 64, c1 = document.createElement('canvas'), c2 = document.createElement('canvas'); c1.width = c2.width = size; c1.height = c2.height = size;
+      const ctx1 = c1.getContext('2d'), ctx2 = c2.getContext('2d'); ctx1.drawImage(refImg, 0, 0, size, size); ctx2.drawImage(drawImg, 0, 0, size, size);
+      const d1 = ctx1.getImageData(0, 0, size, size).data, d2 = ctx2.getImageData(0, 0, size, size).data;
+      diffZones = []; let totalMatch = 0; const block = size / 4;
+      for (let by = 0; by < 4; by++) {
+        for (let bx = 0; bx < 4; bx++) {
+          let zoneDiff = 0;
+          for (let y = by * block; y < (by + 1) * block; y++) {
+            for (let x = bx * block; x < (bx + 1) * block; x++) {
+              const idx = (y * size + x) * 4;
+              zoneDiff += Math.abs(((d1[idx] + d1[idx + 1] + d1[idx + 2]) / 3) - ((d2[idx] + d2[idx + 1] + d2[idx + 2]) / 3));
+            }
+          }
+          const zoneScore = Math.max(0, 100 - ((zoneDiff / (block * block)) / 2.2));
+          totalMatch += zoneScore; diffZones.push({ bx, by, score: zoneScore });
+        }
+      }
+      finalScore = Math.min(98, Math.max(42, Math.round(totalMatch / 16)));
+      comboCount++; starCoins += 15;
+      document.getElementById('coinBadge').innerText = `⭐ ${starCoins}`; document.getElementById('streakBadge').innerText = `🔥 x${comboCount}`;
+      document.getElementById('score-text').innerText = `${finalScore}%`; document.getElementById('combo-text').innerText = `x${comboCount}`;
+      const vibes = finalScore >= 82 ? ["Attractive! ✨", "Cute! 💖"] : ["Cute! 💖", "Deep Art! 🎨"];
+      document.getElementById('vibe-text').innerText = vibes[finalScore % 2];
+      document.getElementById('bubble-result').innerText = dict[lang].resMsg(userName);
+      hideAllScreens(); document.getElementById('screen-result').classList.remove('hidden');
+      renderComparison();
+    }
+    function renderComparison() {
+      const canvas = document.getElementById('resultCanvas'), ctx = canvas.getContext('2d'), alpha = document.getElementById('overlayRange').value / 100;
+      ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.globalAlpha = 1.0; ctx.drawImage(drawImg, 0, 0, canvas.width, canvas.height); ctx.globalAlpha = alpha; ctx.drawImage(refImg, 0, 0, canvas.width, canvas.height); ctx.globalAlpha = 0.9;
+      const cellW = canvas.width / 4, cellH = canvas.height / 4;
+      diffZones.forEach(z => {
+        const cx = z.bx * cellW + cellW / 2, cy = z.by * cellH + cellH / 2;
+        if (z.score < finalScore - 5) { ctx.strokeStyle = '#FF6B4A'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx, cy, cellW * 0.38, 0, Math.PI * 2); ctx.stroke(); }
+        else if (z.score > finalScore + 8) { ctx.strokeStyle = '#22C55E'; ctx.lineWidth = 3; ctx.strokeRect(z.bx * cellW + 4, z.by * cellH + 4, cellW - 8, cellH - 8); }
+      });
+    }
+    function downloadReportCard() { playTone('pop'); const link = document.createElement('a'); link.download = `${userName}_ChitraCheck_${finalScore}percent.png`; link.href = document.getElementById('resultCanvas').toDataURL(); link.click(); }
+    function shareChallenge() {
+      const txt = `🎨 I scored ${finalScore}% on ChitraCheck! Can you beat my Art Combo (x${comboCount})? Try it now!`;
+      window.open(`https://whatsapp.com{encodeURIComponent(txt)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
+
+
+    
+
+    
