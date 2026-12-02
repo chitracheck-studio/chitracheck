@@ -792,34 +792,24 @@ function speakPanda() {}
       }
     }
 
-    // STEP 1: 4-TAP ON PANDA LOGO ARMS STAGE 1
+    // DIRECT 5-TAP ON PANDA LOGO OPENS DETECTIVE PANDA LAYER 1
     function handleLogoTap() {
       logoTaps++;
       clearTimeout(logoTapTimer);
-      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 2000);
-      if (logoTaps >= 4) {
+      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 2200);
+      if (logoTaps >= 5) {
         logoTaps = 0;
-        logoArmed = true;
-        founderPhotoTaps = 0;
-      }
-    }
-
-    // STEP 2: 2-TAP ON FOUNDER PHOTO OPENS DETECTIVE PANDA LAYER 1
-    function handleFounderPhotoTap() {
-      if (!logoArmed) return;
-      founderPhotoTaps++;
-      if (founderPhotoTaps >= 2) {
-        founderPhotoTaps = 0;
-        logoArmed = false;
         if (isAdminLocked()) {
-          document.getElementById('infoModal').classList.add('hidden');
           document.getElementById('redLockOverlay').classList.remove('hidden');
           return;
         }
         openDetectiveLayer1(false);
       }
     }
+    function handleFounderPhotoTap() {}
 
+        
+        
     function toggleEyePass(inputId, btn) {
       const inp = document.getElementById(inputId);
       if (!inp) return;
