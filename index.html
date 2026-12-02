@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> 
+<head>
   <meta name="google-site-verification" content="Cc2UoC7WAVWuI4fYEez6gLpIIfenQtQVC4ijg36iTsY" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChitraCheck - Cute Anime Art Studio & Sketch Checker</title>
+  <title>ChitraCheck - Cute Panda Art Studio & Sketch Checker</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
@@ -12,40 +12,46 @@
       --secondary: #3B82F6; --secondary-dark: #2563EB; --purple: #8B5CF6; --purple-dark: #6D28D9;
       --green: #22C55E; --green-dark: #16A34A; --text-main: #1E293B; --text-muted: #64748B; --border: #E2E8F0;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
       background-color: var(--bg-color); background-image: radial-gradient(#E2E8F0 1.5px, transparent 1.5px);
-      background-size: 24px 24px; color: var(--text-main); min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center; padding: 14px 14px 40px 14px;
+      background-size: 22px 22px; color: var(--text-main); min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; padding: 10px 10px 36px 10px;
     }
-    .top-bar { width: 100%; max-width: 560px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .top-bar { width: 100%; max-width: 520px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .brand-wrap { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
     .brand-logo { font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 700; color: var(--primary); }
     .top-controls { display: flex; gap: 6px; align-items: center; }
-    .stat-badge { background: #FEF9C3; border: 2px solid #FDE047; padding: 4px 10px; border-radius: 12px; font-weight: 800; font-size: 12px; color: #854D0E; }
+    .stat-badge { background: #FEF9C3; border: 2px solid #FDE047; padding: 4px 9px; border-radius: 12px; font-weight: 800; font-size: 12px; color: #854D0E; }
     .icon-btn { background: #FFF; border: 2px solid var(--border); border-bottom: 4px solid var(--border); padding: 6px 10px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; }
-    .app-card { background: var(--card-bg); border: 3px solid var(--border); border-bottom: 8px solid var(--border); border-radius: 28px; width: 100%; max-width: 560px; padding: 20px 16px; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,0.05); }
+    .app-card { background: var(--card-bg); border: 3px solid var(--border); border-bottom: 8px solid var(--border); border-radius: 26px; width: 100%; max-width: 520px; padding: 18px 14px; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,0.05); }
 
-    /* LARGE DUOLINGO-STYLE ART OWL (105PX) & SIDE BUBBLE */
-    .owl-stage { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px; text-align: left; }
-    .owl-mascot { width: 105px; height: 105px; flex-shrink: 0; animation: owlBob 2.2s ease-in-out infinite; }
-    .owl-wing-wave { transform-origin: 20px 62px; animation: wingWave 1.3s ease-in-out infinite; }
-    .owl-eyes { transform-origin: 50px 44px; animation: owlBlink 3.8s infinite; }
-    @keyframes owlBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    @keyframes wingWave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-25deg); } }
-    @keyframes owlBlink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
-    .speech-bubble { position: relative; background: #F8FAFC; border: 2.5px solid #CBD5E1; border-radius: 18px; padding: 12px 14px; font-family: 'Fredoka', sans-serif; font-size: 15px; font-weight: 600; line-height: 1.35; box-shadow: 0 4px 0 #E2E8F0; flex: 1; }
+    /* 4K CHIBI ARTIST PANDA, DUOLINGO 360 SPIN & SUNBURST RAYS */
+    .panda-stage { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 14px; text-align: left; }
+    .panda-mascot { width: 108px; height: 108px; flex-shrink: 0; animation: pandaBob 2.2s ease-in-out infinite; }
+    .panda-spin-in { animation: duolingoSpinIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .brush-twirl { transform-origin: 78px 65px; animation: heroBrushSpin 0.9s ease-in-out 2; }
+    .star-twinkle { animation: starPulse 1.1s ease-in-out infinite; }
+    @keyframes pandaBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes duolingoSpinIn { 0% { transform: scale(0.2) rotate(-360deg); opacity: 0; } 75% { transform: scale(1.08) rotate(12deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+    @keyframes heroBrushSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes starPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.7; } }
+    @keyframes spinRays { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .victory-hero-box { position: relative; overflow: hidden; background: linear-gradient(180deg, #FEF9C3 0%, #FFFDF7 100%); border: 2.5px solid #FDE047; border-radius: 22px; padding: 14px 10px; margin-bottom: 12px; }
+    .sunburst-bg { position: absolute; inset: -40%; background: repeating-conic-gradient(from 0deg, rgba(250,204,21,0.22) 0deg 15deg, transparent 15deg 30deg); animation: spinRays 16s linear infinite; pointer-events: none; }
+    .speech-bubble { position: relative; background: #F8FAFC; border: 2.5px solid #CBD5E1; border-radius: 18px; padding: 11px 13px; font-family: 'Fredoka', sans-serif; font-size: 15px; font-weight: 600; line-height: 1.35; box-shadow: 0 4px 0 #E2E8F0; flex: 1; }
     .speech-bubble::before { content: ''; position: absolute; left: -10px; top: 50%; transform: translateY(-50%); border-width: 8px 10px 8px 0; border-style: solid; border-color: transparent #CBD5E1 transparent transparent; }
     .red-lock-screen { position: fixed; inset: 0; background: #DC2626; color: #FFF; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
 
         .btn-3d { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 16px; margin-bottom: 10px; border: none; border-radius: 16px; font-family: 'Fredoka', sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; }
+    .btn-3d:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #FFF; border-bottom: 5px solid var(--primary-dark); }
     .btn-secondary { background: var(--secondary); color: #FFF; border-bottom: 5px solid var(--secondary-dark); }
     .btn-purple { background: var(--purple); color: #FFF; border-bottom: 5px solid var(--purple-dark); }
     .btn-green { background: var(--green); color: #FFF; border-bottom: 5px solid var(--green-dark); }
     .btn-outline { background: #FFF; color: var(--text-main); border: 2.5px solid var(--border); border-bottom: 5px solid var(--border); }
     .btn-3d:active { transform: translateY(3px); border-bottom-width: 2px; }
-    .input-box { width: 100%; padding: 13px 16px; font-size: 16px; font-weight: 700; border: 3px solid var(--border); border-radius: 16px; margin-bottom: 14px; text-align: center; outline: none; }
+    .input-box { width: 100%; padding: 12px 14px; font-size: 15px; font-weight: 700; border: 3px solid var(--border); border-radius: 16px; margin-bottom: 12px; text-align: center; outline: none; }
     .role-grid, .upload-grid, .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .role-card, .upload-box, .mode-card { background: #F8FAFC; border: 2.5px solid var(--border); border-bottom: 5px solid var(--border); border-radius: 18px; padding: 12px 8px; cursor: pointer; font-weight: 800; font-size: 13px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .upload-box { border-style: dashed; min-height: 115px; }
@@ -57,46 +63,53 @@
     .drawer-panel { position: fixed; top: 0; right: 0; width: 270px; max-width: 82vw; height: 100%; background: #FFF; box-shadow: -8px 0 24px rgba(0,0,0,0.18); padding: 20px 16px; display: flex; flex-direction: column; gap: 8px; z-index: 301; overflow-y: auto; }
     .drawer-item { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 14px; background: #F8FAFC; border: 2px solid var(--border); font-weight: 800; font-size: 14px; color: var(--text-main); cursor: pointer; text-align: left; }
 
-    /* CARDS, STORE, HAPPY COLOR, SPIN WHEEL & MODALS */
-    .duo-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 12px 0; }
-    .duo-card { border-radius: 18px; padding: 10px 6px; border: 2.5px solid; text-align: center; background: #FFF; }
+    /* RESULT 3 CARDS, STORE, SIMPLE COLOR GALLERY, MEMORY CARDS & MODALS */
+    .duo-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 10px 0 12px 0; }
+    .duo-card { border-radius: 18px; padding: 10px 4px; border: 2.5px solid; text-align: center; background: #FFF; }
     .duo-purple { border-color: #C084FC; background: #FAF5FF; color: #7E22CE; }
-    .duo-blue { border-color: #60A5FA; background: #EFF6FF; color: #1D4ED8; }
     .duo-pink { border-color: #F472B6; background: #FDF2F8; color: #BE185D; }
-    .duo-val { font-family: 'Fredoka', sans-serif; font-size: 20px; font-weight: 700; margin-top: 4px; }
-    .store-box { margin-top: 14px; padding: 12px; background: #FFFBEB; border: 2.5px solid #FDE047; border-radius: 20px; text-align: left; }
+    .duo-green { border-color: #4ADE80; background: #F0FDF4; color: #15803D; }
+    .duo-val { font-family: 'Fredoka', sans-serif; font-size: 18px; font-weight: 700; margin-top: 3px; }
+    .store-box { margin-top: 12px; padding: 12px; background: #FFFBEB; border: 2.5px solid #FDE047; border-radius: 20px; text-align: left; }
     .prod-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #FFF; border: 2px solid #FDE68A; border-radius: 14px; padding: 8px 10px; margin-top: 8px; }
     .buy-pill { background: var(--primary); color: #FFF; padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap; }
-    .canvas-stage { width: 100%; max-width: 340px; margin: 10px auto; border-radius: 18px; overflow: hidden; border: 3px solid var(--border); background: #FFF; position: relative; }
-    canvas, svg.color-svg { display: block; width: 100%; height: auto; }
-    .pic-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; }
-    .pic-chip { flex-shrink: 0; padding: 6px 10px; border-radius: 12px; border: 2px solid var(--border); background: #F8FAFC; font-weight: 800; font-size: 12px; cursor: pointer; }
-    .pic-chip.active { background: #EFF6FF; border-color: var(--secondary); color: var(--secondary-dark); }
+    .simple-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .simple-thumb { background: #FFF; border: 2.5px solid var(--border); border-bottom: 5px solid var(--border); border-radius: 18px; padding: 10px; cursor: pointer; text-align: center; }
+    .canvas-stage { width: 100%; max-width: 360px; margin: 8px auto; border-radius: 18px; overflow: hidden; border: 3px solid var(--border); background: #FFF; position: relative; }
+    canvas, svg.color-svg { display: block; width: 100%; height: auto; transition: transform 0.2s ease; }
     .palette-row { display: flex; justify-content: center; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
     .num-swatch { width: 42px; height: 42px; border-radius: 50%; border: 3px solid #1E293B; font-family: 'Fredoka', sans-serif; font-size: 16px; font-weight: 700; color: #FFF; text-shadow: 0 1px 2px #000; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .num-swatch.active { transform: scale(1.18); box-shadow: 0 0 0 4px #FACC15; }
+    .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 14px 0; }
+    .mem-card { aspect-ratio: 1; border-radius: 16px; border: 2.5px solid var(--border); border-bottom: 5px solid var(--border); background: #FEF9C3; font-size: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.25s ease, background 0.25s ease; }
+    .mem-card.open { background: #FFF; border-color: var(--secondary); transform: scale(1.03); }
+    .mem-card.matched { background: #DCFCE7; border-color: var(--green); }
     .wheel-pointer { width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 24px solid #EF4444; margin: 0 auto -6px auto; position: relative; z-index: 5; }
     .video-frame { width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; border: 3px solid var(--border); background: #0F172A; margin-bottom: 10px; }
     .video-card { display: flex; align-items: center; gap: 10px; background: #F8FAFC; border: 2px solid var(--border); border-bottom: 4px solid var(--border); border-radius: 14px; padding: 10px; margin-top: 8px; text-decoration: none; color: var(--text-main); font-weight: 800; font-size: 13px; cursor: pointer; text-align: left; }
     .ad-slot { margin: 12px 0; padding: 8px; border-radius: 12px; background: #F8FAFC; border: 1.5px dashed #CBD5E1; font-size: 11px; color: #94A3B8; }
-    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 400; }
-    .modal-card { background: #FFF; border-radius: 24px; max-width: 420px; width: 100%; padding: 22px; text-align: center; border: 3px solid var(--border); max-height: 88vh; overflow-y: auto; }
-    .founder-img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); margin-bottom: 8px; background: #FEF3C7; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 400; }
+    .modal-card { background: #FFF; border-radius: 24px; max-width: 420px; width: 100%; padding: 20px; text-align: center; border: 3px solid var(--border); max-height: 90vh; overflow-y: auto; }
+    .founder-img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); margin-bottom: 8px; background: #FEF3C7; cursor: pointer; }
     .hidden { display: none !important; }
   </style>
 </head>
-<body>
-  <!-- TOP BAR WITH CUSTOM ART OWL LOGO (5-TAP SECRET TRIGGER) -->
+
+  <body>
+  <!-- TOP BAR WITH NEW CUSTOM BABY PANDA LOGO (4-TAP + 2-TAP SECRET COMBO) -->
   <div class="top-bar">
     <div class="brand-wrap" id="secretLogoTrigger" onclick="handleLogoTap()">
-      <svg width="36" height="36" viewBox="0 0 100 100">
+      <svg width="38" height="38" viewBox="0 0 100 100">
         <circle cx="50" cy="50" r="46" fill="#FF6B4A" stroke="#1E293B" stroke-width="5"/>
-        <circle cx="50" cy="55" r="32" fill="#10B981" stroke="#1E293B" stroke-width="4"/>
-        <circle cx="38" cy="48" r="11" fill="#FFF" stroke="#1E293B" stroke-width="3"/>
-        <circle cx="62" cy="48" r="11" fill="#FFF" stroke="#1E293B" stroke-width="3"/>
-        <circle cx="38" cy="48" r="5" fill="#1E293B"/><circle cx="62" cy="48" r="5" fill="#1E293B"/>
-        <polygon points="45,58 55,58 50,67" fill="#FACC15" stroke="#1E293B" stroke-width="2.5"/>
-        <path d="M30,28 Q50,15 70,28 Z" fill="#FACC15" stroke="#1E293B" stroke-width="3"/>
+        <circle cx="28" cy="30" r="12" fill="#1E293B"/>
+        <circle cx="72" cy="30" r="12" fill="#1E293B"/>
+        <circle cx="50" cy="56" r="30" fill="#FFF" stroke="#1E293B" stroke-width="4"/>
+        <ellipse cx="38" cy="52" rx="8" ry="10" transform="rotate(-15 38 52)" fill="#1E293B"/>
+        <ellipse cx="62" cy="52" rx="8" ry="10" transform="rotate(15 62 52)" fill="#1E293B"/>
+        <circle cx="39" cy="49" r="3.5" fill="#FFF"/><circle cx="61" cy="49" r="3.5" fill="#FFF"/>
+        <circle cx="31" cy="62" r="5" fill="#FDA4AF"/><circle cx="69" cy="62" r="5" fill="#FDA4AF"/>
+        <ellipse cx="50" cy="61" rx="4" ry="3" fill="#1E293B"/>
+        <path d="M32,32 Q50,18 68,32 Z" fill="#FACC15" stroke="#1E293B" stroke-width="3"/>
       </svg>
       <span class="brand-logo">ChitraCheck</span>
     </div>
@@ -108,11 +121,11 @@
     </div>
   </div>
 
-  <!-- CLEAN SLIDE-OUT MENU DRAWER -->
+  <!-- SLIDE-OUT MENU DRAWER -->
   <div id="menuBackdrop" class="drawer-backdrop hidden" onclick="closeDrawer()"></div>
   <div id="menuDrawer" class="drawer-panel hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <span style="font-family:'Fredoka',sans-serif; font-size:18px; color:var(--primary);">🎨 ChitraCheck</span>
+      <span style="font-family:'Fredoka',sans-serif; font-size:18px; color:var(--primary);">🐼 ChitraCheck</span>
       <button class="icon-btn" onclick="closeDrawer()">✖️</button>
     </div>
     <button class="drawer-item" onclick="closeDrawer(); goToHub()">🏠 Studio Hub</button>
@@ -125,26 +138,35 @@
   </div>
 
   <div class="app-card">
-    <!-- LARGE 105PX DUOLINGO-STYLE ART OWL & SIDE BUBBLE -->
-    <div class="owl-stage" id="owlStage">
-      <svg class="owl-mascot" viewBox="0 0 100 100">
-        <g class="owl-wing-wave"><ellipse cx="18" cy="60" rx="12" ry="22" transform="rotate(20 18 60)" fill="#059669" stroke="#1E293B" stroke-width="3.5"/></g>
-        <ellipse cx="82" cy="60" rx="12" ry="22" transform="rotate(-20 82 60)" fill="#059669" stroke="#1E293B" stroke-width="3.5"/>
-        <ellipse cx="50" cy="58" rx="34" ry="36" fill="#10B981" stroke="#1E293B" stroke-width="4"/>
-        <ellipse cx="50" cy="68" rx="22" ry="20" fill="#FEF3C7" stroke="#1E293B" stroke-width="3"/>
-        <polygon points="24,30 18,14 38,24" fill="#10B981" stroke="#1E293B" stroke-width="3.5"/>
-        <polygon points="76,30 82,14 62,24" fill="#10B981" stroke="#1E293B" stroke-width="3.5"/>
-        <path d="M32,24 Q50,10 68,24 Z" fill="#FF6B4A" stroke="#1E293B" stroke-width="3.5"/>
-        <g class="owl-eyes">
-          <circle cx="36" cy="44" r="13" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>
-          <circle cx="64" cy="44" r="13" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>
-          <circle cx="38" cy="44" r="6" fill="#1E293B"/><circle cx="62" cy="44" r="6" fill="#1E293B"/>
-          <circle cx="40" cy="42" r="2.2" fill="#FFF"/><circle cx="64" cy="42" r="2.2" fill="#FFF"/>
-        </g>
-        <polygon points="44,54 56,54 50,64" fill="#FACC15" stroke="#1E293B" stroke-width="3"/>
-        <path d="M36,92 L32,98 M40,92 L40,98 M60,92 L60,98 M64,92 L68,98" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- 4K CHIBI ARTIST PANDA MASCOT (BIG SPARKLY ANIME EYES) & SIDE BUBBLE -->
+    <div class="panda-stage" id="pandaStage">
+      <svg class="panda-mascot panda-spin-in" viewBox="0 0 120 120">
+        <circle cx="30" cy="30" r="16" fill="#1E293B"/>
+        <circle cx="90" cy="30" r="16" fill="#1E293B"/>
+        <circle cx="30" cy="30" r="7.5" fill="#FDA4AF"/>
+        <circle cx="90" cy="30" r="7.5" fill="#FDA4AF"/>
+        <ellipse cx="60" cy="86" rx="28" ry="24" fill="#FFF" stroke="#1E293B" stroke-width="4"/>
+        <path d="M35,76 Q60,86 85,76 L82,92 Q60,98 38,92 Z" fill="#1E293B"/>
+        <ellipse cx="26" cy="82" rx="10" ry="15" transform="rotate(25 26 82)" fill="#1E293B"/>
+        <ellipse cx="94" cy="78" rx="10" ry="15" transform="rotate(-35 94 78)" fill="#1E293B"/>
+        <line x1="94" y1="84" x2="112" y2="52" stroke="#D97706" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M108,54 Q116,40 118,50 Q112,58 108,54 Z" fill="#FF6B4A"/>
+        <ellipse cx="60" cy="56" rx="38" ry="34" fill="#FFF" stroke="#1E293B" stroke-width="4"/>
+        <ellipse cx="44" cy="52" rx="12.5" ry="14.5" transform="rotate(-14 44 52)" fill="#1E293B"/>
+        <ellipse cx="76" cy="52" rx="12.5" ry="14.5" transform="rotate(14 76 52)" fill="#1E293B"/>
+        <circle cx="44" cy="52" r="8" fill="#1E3A8A"/>
+        <circle cx="76" cy="52" r="8" fill="#1E3A8A"/>
+        <circle cx="46.5" cy="48.5" r="4.5" fill="#FFF"/>
+        <circle cx="73.5" cy="48.5" r="4.5" fill="#FFF"/>
+        <circle cx="41.5" cy="54.5" r="2.2" fill="#FFF"/>
+        <circle cx="78.5" cy="54.5" r="2.2" fill="#FFF"/>
+        <ellipse cx="33" cy="65" rx="7.5" ry="4.5" fill="#FDA4AF" opacity="0.9"/>
+        <ellipse cx="87" cy="65" rx="7.5" ry="4.5" fill="#FDA4AF" opacity="0.9"/>
+        <ellipse cx="60" cy="62" rx="5.5" ry="4" fill="#1E293B"/>
+        <path d="M51,69 Q60,77 69,69" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M38,28 Q60,12 82,28 Q72,34 38,28 Z" fill="#FF6B4A" stroke="#1E293B" stroke-width="3.5"/>
       </svg>
-      <div class="speech-bubble" id="owlBubble">Hoot! Choose any language to start! 🌍</div>
+      <div class="speech-bubble" id="pandaBubble">Hey Buddy! Choose any language to start! 🐼🌍</div>
     </div>
 
     <!-- SCREEN 1: ALL 18+ WORLD LANGUAGES -->
@@ -188,29 +210,9 @@
       <button class="btn-3d btn-green" onclick="goToHub()" id="btn-continue">Let's Go! 🚀</button>
     </div>
 
-    <!-- SCREEN 3: 6-CARD STUDIO HUB + YOUR STORE (EMPTY UNTIL YOU ADD) -->
+    <!-- SCREEN 3: MODULAR 6-CARD STUDIO HUB + YOUR STORE -->
     <div id="screen-hub" class="hidden">
-      <div class="mode-grid">
-        <div class="mode-card" style="background:#FFF7ED; border-color:#FDBA74;" onclick="openMode('checker')">
-          <span style="font-size:28px; margin-bottom:4px;">🔍</span><span id="m-check">Check Accuracy</span>
-        </div>
-        <div class="mode-card" style="background:#EFF6FF; border-color:#93C5FD;" onclick="openMode('colornum')">
-          <span style="font-size:28px; margin-bottom:4px;">🎨</span><span id="m-color">Happy Color (15)</span>
-        </div>
-        <div class="mode-card" style="background:#F5F3FF; border-color:#C4B5FD;" onclick="openMode('tutorials')">
-          <span style="font-size:28px; margin-bottom:4px;">📺</span><span id="m-tut">Video Tutorials</span>
-        </div>
-        <div class="mode-card" style="background:#FEFCE8; border-color:#FDE047;" onclick="openMode('spin')">
-          <span style="font-size:28px; margin-bottom:4px;">🎡</span><span id="m-spin">Spin Wheel (2/Day)</span>
-        </div>
-        <div class="mode-card" style="background:#ECFDF5; border-color:#6EE7B7;" onclick="openMode('mixer')">
-          <span style="font-size:28px; margin-bottom:4px;">🧪</span><span id="m-mix">Color Tubes Lab</span>
-        </div>
-        <div class="mode-card" style="background:#FDF2F8; border-color:#F9A8D4;" onclick="openMode('spot')">
-          <span style="font-size:28px; margin-bottom:4px;">⚡</span><span id="m-spot">Spot Odd Sketch</span>
-        </div>
-      </div>
-
+      <div class="mode-grid" id="modularGameGrid"></div>
       <div id="hubStoreSection" class="store-box hidden">
         <div style="font-family:'Fredoka',sans-serif; font-size:15px; color:#854D0E;">🛍️ ChitraCheck Official Art Store</div>
         <div id="hubStoreList"></div>
@@ -218,39 +220,51 @@
       <div id="ad-slot-1" class="ad-slot hidden"></div>
     </div>
 
-    <!-- MODE A: CHECK ACCURACY (CAMERA + GALLERY BOTH) -->
+    <!-- MODE A: CHECK ACCURACY (1. GALLERY ONLY, 2. DIRECT LIVE CAMERA ONLY) -->
     <div id="screen-checker" class="hidden">
       <div class="upload-grid">
         <label class="upload-box">
           <input type="file" accept="image/*" class="hidden" onchange="loadImage(event, 'ref')" />
-          <div id="preview-ref"><div style="font-size:26px; margin-bottom:4px;">🖼️</div><span id="lbl-ref">1. Original Photo</span></div>
+          <div id="preview-ref"><div style="font-size:26px; margin-bottom:4px;">🖼️</div><span id="lbl-ref">1. Original Photo (Gallery)</span></div>
         </label>
         <label class="upload-box">
-          <input type="file" accept="image/*" class="hidden" onchange="loadImage(event, 'draw')" />
-          <div id="preview-draw"><div style="font-size:26px; margin-bottom:4px;">📷🖼️</div><span id="lbl-draw">2. Your Sketch (Camera / Gallery)</span></div>
+          <input type="file" accept="image/*" capture="environment" class="hidden" onchange="loadImage(event, 'draw')" />
+          <div id="preview-draw"><div style="font-size:26px; margin-bottom:4px;">📷</div><span id="lbl-draw">2. Your Sketch (Live Camera)</span></div>
         </label>
       </div>
       <button class="btn-3d btn-primary" onclick="analyzeDrawing()" id="btn-analyze">⚡ Check My Drawing</button>
       <button class="btn-3d btn-outline" onclick="goToHub()">⬅️ Back to Studio</button>
   </div>
-            
-        <!-- MODE B: HAPPY COLOR (LARGE DRAWING ON TOP, COLOR NUMBERS AT BOTTOM) -->
+      <!-- MODE B: SIMPLE HAPPY COLOR (2-COLUMN GALLERY + CHECKERED HIGHLIGHT + ZOOM) -->
     <div id="screen-colornum" class="hidden">
-      <div class="pic-strip" id="happyPicStrip"></div>
-      <div class="canvas-stage" style="max-width:360px;" id="happySvgStage"></div>
-      <div class="palette-row" id="colorPalette">
-        <button class="num-swatch active" style="background:#FF6B4A;" onclick="selectPaintNum(1, '#FF6B4A', this)">1</button>
-        <button class="num-swatch" style="background:#FACC15; color:#1E293B; text-shadow:none;" onclick="selectPaintNum(2, '#FACC15', this)">2</button>
-        <button class="num-swatch" style="background:#3B82F6;" onclick="selectPaintNum(3, '#3B82F6', this)">3</button>
-        <button class="num-swatch" style="background:#22C55E;" onclick="selectPaintNum(4, '#22C55E', this)">4</button>
-        <button class="num-swatch" style="background:#A855F7;" onclick="selectPaintNum(5, '#A855F7', this)">5</button>
+      <div id="simpleGalleryView">
+        <div style="font-family:'Fredoka',sans-serif; font-size:16px; margin-bottom:8px;">🎨 Choose a Simple Picture</div>
+        <div class="simple-gallery" id="simplePicGrid"></div>
+        <button class="btn-3d btn-outline" onclick="goToHub()">⬅️ Back to Studio</button>
       </div>
-      <div id="ad-slot-2" class="ad-slot hidden"></div>
-      <button class="btn-3d btn-green" onclick="resetHappyArt()">🔄 Reset Picture</button>
-      <button class="btn-3d btn-outline" onclick="goToHub()">⬅️ Back to Studio</button>
+      <div id="simpleCanvasView" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <button class="icon-btn" onclick="backToSimpleGallery()">⬅️ Gallery</button>
+          <span id="activePicTitle" style="font-family:'Fredoka',sans-serif; font-size:15px; color:var(--primary);">🌹 Rose</span>
+          <div style="display:flex; gap:4px;">
+            <button class="icon-btn" onclick="zoomSimpleArt(-0.2)">➖</button>
+            <button class="icon-btn" onclick="zoomSimpleArt(0.2)">➕</button>
+          </div>
+        </div>
+        <div class="canvas-stage" style="max-width:360px;" id="happySvgStage"></div>
+        <div class="palette-row" id="colorPalette">
+          <button class="num-swatch active" style="background:#FF6B4A;" onclick="selectPaintNum(1, '#FF6B4A', this)">1</button>
+          <button class="num-swatch" style="background:#FACC15; color:#1E293B; text-shadow:none;" onclick="selectPaintNum(2, '#FACC15', this)">2</button>
+          <button class="num-swatch" style="background:#3B82F6;" onclick="selectPaintNum(3, '#3B82F6', this)">3</button>
+          <button class="num-swatch" style="background:#22C55E;" onclick="selectPaintNum(4, '#22C55E', this)">4</button>
+          <button class="num-swatch" style="background:#A855F7;" onclick="selectPaintNum(5, '#A855F7', this)">5</button>
+        </div>
+        <div id="ad-slot-2" class="ad-slot hidden"></div>
+        <button class="btn-3d btn-green" onclick="resetHappyArt()">🔄 Reset Picture</button>
+      </div>
     </div>
 
-    <!-- MODE C: VIDEO TUTORIALS (MANAGED BY YOUR OWNER STUDIO) -->
+    <!-- MODE C: VIDEO TUTORIALS (MANAGED BY OWNER STUDIO) -->
     <div id="screen-tutorials" class="hidden">
       <div style="font-family:'Fredoka',sans-serif; font-size:16px; margin-bottom:8px;">📺 Pro Art Video Lessons</div>
       <div id="videoEmptyMsg" style="padding:20px; background:#F8FAFC; border:2px dashed #CBD5E1; border-radius:16px; font-weight:800; color:#64748B; margin-bottom:10px;">🎬 New video lessons coming soon!</div>
@@ -260,20 +274,18 @@
       <button class="btn-3d btn-outline" onclick="goToHub()">⬅️ Back to Studio</button>
     </div>
 
-    <!-- MODE D: VISIBLE ROTATING SPIN WHEEL (2 SPINS/DAY LIMIT) -->
+    <!-- MODE D: SPIN WHEEL (2 SPINS/DAY LIMIT) -->
     <div id="screen-spin" class="hidden">
       <div style="font-family:'Fredoka',sans-serif; font-size:17px; margin-bottom:2px;">🎡 Spin & Win Art Rewards!</div>
       <div id="spinLimitTxt" style="font-size:12px; font-weight:800; color:#854D0E; margin-bottom:6px;">Spins left today: 2 / 2</div>
       <div class="wheel-pointer"></div>
-      <div class="canvas-stage" style="background:transparent; border:none;">
-        <canvas id="spinWheelCanvas" width="280" height="280"></canvas>
-      </div>
+      <div class="canvas-stage" style="background:transparent; border:none;"><canvas id="spinWheelCanvas" width="280" height="280"></canvas></div>
       <div id="spinPrizeText" class="hidden" style="background:#FEF9C3; border:2px solid #FACC15; border-radius:14px; padding:10px; margin-bottom:10px; font-weight:800; color:#854D0E;"></div>
       <button class="btn-3d btn-primary" id="spinBtn" onclick="triggerWheelSpin()">🎡 SPIN THE WHEEL!</button>
       <button class="btn-3d btn-outline" onclick="goToHub()">⬅️ Back to Studio</button>
     </div>
 
-    <!-- MODE E: GLASS TEST-TUBE COLOR MIXER LAB -->
+    <!-- MODE E: 12-COLOR RANDOM TEST-TUBE LAB -->
     <div id="screen-mixer" class="hidden">
       <div style="font-family:'Fredoka',sans-serif; font-size:17px; margin-bottom:8px;">🧪 Glass Tube Color Lab (+10 ⭐)</div>
       <div id="mixerQuestion" style="padding:14px; background:#F8FAFC; border-radius:18px; border:2px solid var(--border); margin-bottom:12px;"></div>
@@ -282,21 +294,25 @@
       <button class="btn-3d btn-outline" onclick="goToHub()">⬅️ Back to Studio</button>
     </div>
 
-    <!-- MODE F: SPOT THE ODD SKETCH -->
-    <div id="screen-spot" class="hidden">
-      <div style="font-family:'Fredoka',sans-serif; font-size:17px; margin-bottom:6px;">⚡ Spot the Odd Sketch!</div>
-      <div style="font-weight:800; color:var(--primary); margin-bottom:10px;" id="spotTimerTxt">⏱️ Time: 15s | Score: 0</div>
-      <div id="spotGrid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:12px;"></div>
-      <button class="btn-3d btn-green" id="spotStartBtn" onclick="startSpotGame()">▶️ Start 15s Challenge</button>
+    <!-- MODE F: MEMORY FLIP & SHUFFLE GAME -->
+    <div id="screen-memory" class="hidden">
+      <div style="font-family:'Fredoka',sans-serif; font-size:17px; margin-bottom:4px;">🃏 Memory Flip & Shuffle!</div>
+      <div id="memStatusTxt" style="font-size:13px; font-weight:800; color:var(--secondary); margin-bottom:8px;">👀 Watch closely! Memorize the cards...</div>
+      <div class="mem-grid" id="memoryBoard"></div>
+      <button class="btn-3d btn-green" id="memRestartBtn" onclick="startMemoryGame()">🔄 New Shuffle Round</button>
       <button class="btn-3d btn-outline" onclick="goToHub()">⬅️ Back to Studio</button>
     </div>
 
-    <!-- SCREEN 4: RESULT, SMART CIRCLES & YOUR STORE -->
+    <!-- SCREEN 4: DUOLINGO 3-MOOD PANDA VICTORY & 3 CONNECTED CARDS -->
     <div id="screen-result" class="hidden">
+      <div class="victory-hero-box">
+        <div class="sunburst-bg"></div>
+        <div id="dynamicPandaHero" style="position:relative; z-index:2;"></div>
+      </div>
       <div class="duo-cards">
-        <div class="duo-card duo-purple"><div style="font-size:11px; font-weight:800;">⚡ ACCURACY</div><div class="duo-val" id="score-text">88%</div></div>
-        <div class="duo-card duo-blue"><div style="font-size:11px; font-weight:800;">🎯 COMBO</div><div class="duo-val" id="combo-text">x2</div></div>
-        <div class="duo-card duo-pink"><div style="font-size:11px; font-weight:800;">💖 ART VIBE</div><div class="duo-val" id="vibe-text" style="font-size:16px; margin-top:7px;">Cute! 💖</div></div>
+        <div class="duo-card duo-purple"><div style="font-size:10px; font-weight:800;">⚡ ACCURACY</div><div class="duo-val" id="score-text">88%</div></div>
+        <div class="duo-card duo-pink"><div style="font-size:10px; font-weight:800;">💖 ART STYLE</div><div class="duo-val" id="vibe-text" style="font-size:15px; margin-top:5px;">Cute! 💖</div></div>
+        <div class="duo-card duo-green"><div style="font-size:10px; font-weight:800;">🚀 ARTIST BOOST</div><div class="duo-val" id="boost-text" style="font-size:12px; margin-top:5px; line-height:1.15;">Keep Going Artist!</div></div>
       </div>
       <div class="canvas-stage"><canvas id="resultCanvas" width="320" height="360"></canvas></div>
       <div id="resultStoreSection" class="store-box hidden" style="margin-bottom:12px;">
@@ -309,8 +325,7 @@
       <div id="ad-slot-3" class="ad-slot hidden"></div>
     </div>
   </div>
-
-    <!-- POPUP MODAL (FOUNDER, CONTACT, PRIVACY & ACHIEVER CARD) -->
+      <!-- POPUP MODAL (FOUNDER 2-TAP, CONTACT, PRIVACY, ACHIEVER CARD & SECRET VAULT) -->
   <div id="infoModal" class="modal-overlay hidden" onclick="if(event.target.id==='infoModal') forceCloseModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div id="modalContent"></div>
@@ -320,8 +335,8 @@
 
   <!-- 24-HOUR RED SECURITY LOCK SCREEN (ONLY FOR ADMIN ATTEMPTS) -->
   <div id="redLockOverlay" class="red-lock-screen hidden">
-    <div style="font-size:64px; margin-bottom:10px;">🚨🔒</div>
-    <h2 style="font-family:'Fredoka',sans-serif; font-size:26px; margin-bottom:8px;">ADMIN PANEL LOCKED FOR 24 HOURS!</h2>
+    <div style="font-size:64px; margin-bottom:10px;">🚨🐼</div>
+    <h2 style="font-family:'Fredoka',sans-serif; font-size:25px; margin-bottom:8px;">ADMIN PANEL LOCKED FOR 24 HOURS!</h2>
     <p id="lockTimerDisplay" style="font-size:15px; font-weight:800; margin-bottom:16px;">Security Breach Detected. Locked for 24h.</p>
     <input type="password" id="masterKeyInput" class="input-box" style="max-width:260px; color:#1E293B;" placeholder="Enter Master Key..." />
     <button class="btn-3d btn-outline" style="max-width:260px; color:#DC2626;" onclick="unlockWithMasterKey()">🔑 Unlock with Master Key</button>
@@ -342,26 +357,40 @@
       email: "officialchitracheck@gmail.com"
     };
 
+    // CUTE PANDA VOICE (WEB SPEECH API) + DUOLINGO SOUND EFFECTS (WEB AUDIO)
     let soundEnabled = true, audioCtx = null;
+    function speakPanda(text, isHi) {
+      if (!soundEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = isHi ? 'hi-IN' : 'en-US';
+        u.pitch = 1.38; u.rate = 1.05;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
     function playTone(type) {
       if (!soundEnabled) return;
       try {
+        if (navigator.vibrate) navigator.vibrate(type === 'celebrate' ? [40, 30, 60] : 20);
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === 'suspended') audioCtx.resume();
         const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
         osc.connect(gain); gain.connect(audioCtx.destination);
-        if (type === 'pop') { osc.type = 'sine'; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(780, now + 0.08); gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09); osc.start(now); osc.stop(now + 0.09); }
-        else if (type === 'celebrate') { osc.type = 'triangle'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.1); osc.frequency.setValueAtTime(783.99, now + 0.2); osc.frequency.setValueAtTime(1046.5, now + 0.32); gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.55); osc.start(now); osc.stop(now + 0.55); }
+        if (type === 'pop') { osc.type = 'sine'; osc.frequency.setValueAtTime(540, now); osc.frequency.exponentialRampToValueAtTime(820, now + 0.08); gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09); osc.start(now); osc.stop(now + 0.09); }
+        else if (type === 'alarm') { osc.type = 'sawtooth'; osc.frequency.setValueAtTime(180, now); osc.frequency.linearRampToValueAtTime(110, now + 0.35); gain.gain.setValueAtTime(0.22, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.38); osc.start(now); osc.stop(now + 0.38); }
+        else if (type === 'celebrate') { osc.type = 'triangle'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(659.25, now + 0.1); osc.frequency.setValueAtTime(783.99, now + 0.2); osc.frequency.setValueAtTime(1046.5, now + 0.32); gain.gain.setValueAtTime(0.22, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6); osc.start(now); osc.stop(now + 0.6); }
       } catch (e) {}
     }
-    function toggleSound() { soundEnabled = !soundEnabled; document.getElementById('soundBtn').innerText = soundEnabled ? '🔊' : '🔇'; if (soundEnabled) playTone('pop'); }
+    function toggleSound() { soundEnabled = !soundEnabled; document.getElementById('soundBtn').innerText = soundEnabled ? '🔊' : '🔇'; if (soundEnabled) playTone('pop'); else if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
 
     function openDrawer() { playTone('pop'); document.getElementById('menuBackdrop').classList.remove('hidden'); document.getElementById('menuDrawer').classList.remove('hidden'); }
     function closeDrawer() { document.getElementById('menuBackdrop').classList.add('hidden'); document.getElementById('menuDrawer').classList.add('hidden'); }
     function forceCloseModal() { playTone('pop'); document.getElementById('infoModal').classList.add('hidden'); }
 
     function showAchieverCard(badgeTitle, rewardPts) {
-      playTone('celebrate');
+      playTone('celebrate'); speakPanda(`Woohoo! You unlocked ${badgeTitle}!`, false);
       document.getElementById('modalContent').innerHTML = `
         <div style="background:linear-gradient(135deg,#FEF08A,#FDE047);border:3px solid #EAB308;border-radius:20px;padding:18px;">
           <div style="font-size:48px;">🏆</div>
@@ -375,7 +404,7 @@
 
     function openModal(type) {
       playTone('pop'); const box = document.getElementById('modalContent');
-      if (type === 'founder') box.innerHTML = `<img src="${FOUNDER_INFO.photo}" onerror="this.src='https://flaticon.com'" class="founder-img"><h3 style="font-family:'Fredoka',sans-serif;font-size:21px;">${FOUNDER_INFO.name}</h3><p style="font-size:13px;font-weight:800;color:#FF6B4A;margin:4px 0;">${FOUNDER_INFO.role}</p><span style="display:inline-block;background:#EFF6FF;color:#2563EB;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;margin-bottom:10px;">${FOUNDER_INFO.country}</span><div style="background:#FFFDF7;border:2px solid #E2E8F0;border-radius:16px;padding:12px;font-size:13px;line-height:1.5;text-align:left;">"${FOUNDER_INFO.story}"</div>`;
+      if (type === 'founder') box.innerHTML = `<img src="${FOUNDER_INFO.photo}" onclick="handleFounderPhotoTap()" onerror="this.src='https://flaticon.com'" class="founder-img"><h3 style="font-family:'Fredoka',sans-serif;font-size:21px;">${FOUNDER_INFO.name}</h3><p style="font-size:13px;font-weight:800;color:#FF6B4A;margin:4px 0;">${FOUNDER_INFO.role}</p><span style="display:inline-block;background:#EFF6FF;color:#2563EB;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;margin-bottom:10px;">${FOUNDER_INFO.country}</span><div style="background:#FFFDF7;border:2px solid #E2E8F0;border-radius:16px;padding:12px;font-size:13px;line-height:1.5;text-align:left;">"${FOUNDER_INFO.story}"</div>`;
       else if (type === 'privacy') box.innerHTML = `<h3 style="font-family:'Fredoka',sans-serif;font-size:20px;margin-bottom:10px;">🔒 Privacy Policy</h3><p style="font-size:13px;line-height:1.5;color:#475569;text-align:left;"><b>100% Safe & Private:</b> ChitraCheck processes all photos locally in your browser. We never upload or store user drawings on any server.<br><br><b>Ads & Links Disclosure:</b> ChitraCheck uses Google AdSense and curated art store links to keep this studio free for kids worldwide.</p>`;
       else if (type === 'contact') box.innerHTML = `<h3 style="font-family:'Fredoka',sans-serif;font-size:20px;margin-bottom:8px;">📩 Contact & Sponsors</h3><input type="text" id="msgSender" class="input-box" style="margin-bottom:8px;padding:10px;font-size:14px;" placeholder="Your Name..." /><textarea id="msgText" class="input-box" style="margin-bottom:10px;padding:10px;font-size:14px;height:70px;" placeholder="Your message..."></textarea><button class="btn-3d btn-green" style="margin-bottom:8px;" onclick="sendContactEmail()">Send Email 🚀</button><div style="font-size:12px;color:#64748B;font-weight:800;">Email: ${FOUNDER_INFO.email}</div>`;
       document.getElementById('infoModal').classList.remove('hidden');
@@ -386,76 +415,148 @@
       window.location.href = `mailto:${FOUNDER_INFO.email}?subject=ChitraCheck Message from ${encodeURIComponent(n)}&body=${encodeURIComponent(m)}`;
     }
   </script>
-
-  <script>
+    <script>
     const dict = {
-      en: { owlLang: "Hoot! Choose any language to start! 🌍", owlName: "Hey Buddy! What's your name? ✨", owlWelcome: (n) => `Woohoo ${n}! Welcome to ChitraCheck Studio! 🎉`, placeholder: "Enter your name...", student: "Student", artist: "Artist", go: "Let's Go! 🚀", mCheck: "Check Accuracy", mColor: "Happy Color (15)", mTut: "Video Tutorials", mSpin: "Spin Wheel (2/Day)", mMix: "Color Tubes Lab", mSpot: "Spot Odd Sketch" },
-      hi: { owlLang: "हूट! शुरू करने के लिए कोई भी भाषा चुनें! 🌍", owlName: "नमस्ते दोस्त! आपका शुभ नाम क्या है? ✨", owlWelcome: (n) => `वाह ${n}! ChitraCheck स्टूडियो में स्वागत है! 🎉`, placeholder: "अपना नाम लिखें...", student: "स्टूडेंट (छात्र)", artist: "आर्टिस्ट (कलाकार)", go: "आगे बढ़ें! 🚀", mCheck: "ड्राइंग चेक करें", mColor: "हैप्पी कलर (15)", mTut: "वीडियो ट्यूटोरियल", mSpin: "स्पिन व्हील (2/दिन)", mMix: "कलर ट्यूब लैब", mSpot: "अनोखा चित्र ढूंढो" }
+      en: { owlLang: "Hey Buddy! Choose any language to start! 🐼🌍", owlName: "Hey Buddy! What's your name? ✨", owlWelcome: (n) => `Woohoo ${n}! Welcome to ChitraCheck Studio! 🎉`, placeholder: "Enter your name...", student: "Student", artist: "Artist", go: "Let's Go! 🚀", mCheck: "Check Accuracy", mColor: "Simple Coloring", mTut: "Video Tutorials", mSpin: "Spin Wheel (2/Day)", mMix: "12 Color Tubes Lab", mMem: "Memory Flip Game" },
+      hi: { owlLang: "नमस्ते दोस्त! शुरू करने के लिए कोई भी भाषा चुनें! 🐼🌍", owlName: "नमस्ते दोस्त! आपका शुभ नाम क्या है? ✨", owlWelcome: (n) => `वाह ${n}! ChitraCheck स्टूडियो में स्वागत है! 🎉`, placeholder: "अपना नाम लिखें...", student: "स्टूडेंट (छात्र)", artist: "आर्टिस्ट (कलाकार)", go: "आगे बढ़ें! 🚀", mCheck: "ड्राइंग चेक करें", mColor: "सिंपल कलरिंग", mTut: "वीडियो ट्यूटोरियल", mSpin: "स्पिन व्हील (2/दिन)", mMix: "12 कलर ट्यूब लैब", mMem: "मेमोरी कार्ड गेम" }
     };
+
+    // MODULAR GAME REGISTRY (EASILY ADD, EDIT OR SWAP GAMES ANYTIME)
+    const CHITRA_GAMES = [
+      { id: 'checker', icon: '🔍', key: 'mCheck', bg: '#FFF7ED', border: '#FDBA74' },
+      { id: 'colornum', icon: '🎨', key: 'mColor', bg: '#EFF6FF', border: '#93C5FD' },
+      { id: 'tutorials', icon: '📺', key: 'mTut', bg: '#F5F3FF', border: '#C4B5FD' },
+      { id: 'spin', icon: '🎡', key: 'mSpin', bg: '#FEFCE8', border: '#FDE047' },
+      { id: 'mixer', icon: '🧪', key: 'mMix', bg: '#ECFDF5', border: '#6EE7B7' },
+      { id: 'memory', icon: '🃏', key: 'mMem', bg: '#FDF2F8', border: '#F9A8D4' }
+    ];
+
+    function renderModularGames() {
+      const t = dict[lang] || dict.en;
+      document.getElementById('modularGameGrid').innerHTML = CHITRA_GAMES.map(g => `
+        <div class="mode-card" style="background:${g.bg}; border-color:${g.border};" onclick="openMode('${g.id}')">
+          <span style="font-size:28px; margin-bottom:4px;">${g.icon}</span><span>${t[g.key]}</span>
+        </div>`).join('');
+    }
 
     let lang = 'en', role = 'student', userName = '', refImg = null, drawImg = null, finalScore = 0, comboCount = 1, starCoins = 10, diffZones = [];
     function toggleMoreLangs() { playTone('pop'); document.getElementById('more-lang-box').classList.toggle('hidden'); }
     function applyGlobalLang(code) {
       if (!code || code === 'en') return selectLanguage('en');
+      document.cookie = `googtrans=/en/${code}; path=/`;
       const tryTrans = () => { const c = document.querySelector('.goog-te-combo'); if (c) { c.value = code; c.dispatchEvent(new Event('change')); } };
-      tryTrans(); setTimeout(tryTrans, 600); selectLanguage('en');
+      tryTrans(); setTimeout(tryTrans, 500); setTimeout(tryTrans, 1200);
+      selectLanguage('en');
     }
     function showLangScreen() {
-      playTone('pop'); hideAllScreens(); document.getElementById('owlStage').classList.remove('hidden');
-      document.getElementById('owlBubble').innerText = dict[lang].owlLang; document.getElementById('screen-lang').classList.remove('hidden');
+      playTone('pop'); hideAllScreens(); document.getElementById('pandaStage').classList.remove('hidden');
+      document.getElementById('pandaBubble').innerText = dict[lang].owlLang; document.getElementById('screen-lang').classList.remove('hidden');
     }
     function selectLanguage(l) {
       playTone('pop'); lang = l; const t = dict[lang];
-      document.getElementById('owlBubble').innerText = t.owlName; document.getElementById('userNameInput').placeholder = t.placeholder;
+      document.getElementById('pandaBubble').innerText = t.owlName; speakPanda(t.owlName, l === 'hi');
+      document.getElementById('userNameInput').placeholder = t.placeholder;
       document.getElementById('txt-student').innerText = t.student; document.getElementById('txt-artist').innerText = t.artist; document.getElementById('btn-continue').innerText = t.go;
-      ['m-check','m-color','m-tut','m-spin','m-mix','m-spot'].forEach((id, i) => { const k = ['mCheck','mColor','mTut','mSpin','mMix','mSpot']; document.getElementById(id).innerText = t[k[i]]; });
-      hideAllScreens(); document.getElementById('screen-profile').classList.remove('hidden');
+      renderModularGames(); hideAllScreens(); document.getElementById('screen-profile').classList.remove('hidden');
     }
-    function hideAllScreens() { ['screen-lang', 'screen-profile', 'screen-hub', 'screen-checker', 'screen-colornum', 'screen-tutorials', 'screen-spin', 'screen-mixer', 'screen-spot', 'screen-result'].forEach(id => document.getElementById(id).classList.add('hidden')); }
+    function hideAllScreens() { ['screen-lang', 'screen-profile', 'screen-hub', 'screen-checker', 'screen-colornum', 'screen-tutorials', 'screen-spin', 'screen-mixer', 'screen-memory', 'screen-result'].forEach(id => document.getElementById(id).classList.add('hidden')); }
     function selectRole(r) { playTone('pop'); role = r; document.getElementById('role-student').classList.toggle('selected', r === 'student'); document.getElementById('role-artist').classList.toggle('selected', r === 'artist'); }
     function goToHub() {
+      renderModularGames();
       if (!userName) {
         const val = document.getElementById('userNameInput').value.trim();
         if (!val) return alert('Please enter your name first!');
-        userName = val; playTone('celebrate'); document.getElementById('owlBubble').innerText = dict[lang].owlWelcome(userName);
-        setTimeout(() => document.getElementById('owlStage').classList.add('hidden'), 2000);
-      } else { document.getElementById('owlStage').classList.add('hidden'); }
+        userName = val; playTone('celebrate');
+        const msg = dict[lang].owlWelcome(userName);
+        document.getElementById('pandaBubble').innerText = msg; speakPanda(msg, lang === 'hi');
+        setTimeout(() => document.getElementById('pandaStage').classList.add('hidden'), 2200);
+      } else { document.getElementById('pandaStage').classList.add('hidden'); }
       hideAllScreens(); document.getElementById('screen-hub').classList.remove('hidden');
       document.getElementById('coinBadge').classList.remove('hidden'); document.getElementById('streakBadge').classList.remove('hidden');
     }
     function openMode(m) {
-      playTone('pop'); document.getElementById('owlStage').classList.add('hidden'); hideAllScreens();
+      playTone('pop'); document.getElementById('pandaStage').classList.add('hidden'); hideAllScreens();
       if (m === 'store') { goToHub(); const s = document.getElementById('hubStoreSection'); if (!s.classList.contains('hidden')) s.scrollIntoView({behavior:'smooth'}); else alert('Owner is updating new Art Store items soon!'); }
       else if (m === 'checker') document.getElementById('screen-checker').classList.remove('hidden');
-      else if (m === 'colornum') { document.getElementById('screen-colornum').classList.remove('hidden'); initHappyColor(); }
+      else if (m === 'colornum') { document.getElementById('screen-colornum').classList.remove('hidden'); initSimpleColoring(); }
       else if (m === 'tutorials') document.getElementById('screen-tutorials').classList.remove('hidden');
       else if (m === 'spin') { document.getElementById('screen-spin').classList.remove('hidden'); updateSpinLimitUI(); drawSpinWheel(0); }
       else if (m === 'mixer') { document.getElementById('screen-mixer').classList.remove('hidden'); nextMixerRound(); }
-      else if (m === 'spot') { document.getElementById('screen-spot').classList.remove('hidden'); }
+      else if (m === 'memory') { document.getElementById('screen-memory').classList.remove('hidden'); startMemoryGame(); }
     }
 
-        // HAPPY COLOR (15 CARTOON DRAWINGS + ACHIEVER CARD)
-    const HAPPY_PICS = ["🦉 Owl","🦋 Butterfly","🌸 Flower","🐱 Kitty","🧁 Cupcake","🚀 Rocket","🐢 Turtle","🐠 Fish","🦄 Unicorn","🍓 Berry","👑 Crown","🌞 Sun","🍄 Shroom","🍦 Cone","🐼 Panda"];
-    let activeNum = 1, activeHex = '#FF6B4A', curHappyIdx = 0;
-    function selectPaintNum(n, hex, btn) { playTone('pop'); activeNum = n; activeHex = hex; document.querySelectorAll('.num-swatch').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
-    function initHappyColor() { document.getElementById('happyPicStrip').innerHTML = HAPPY_PICS.map((name, i) => `<button class="pic-chip ${i===curHappyIdx?'active':''}" onclick="loadHappyArt(${i})">${name}</button>`).join(''); loadHappyArt(curHappyIdx); }
-    function loadHappyArt(idx) {
-      curHappyIdx = idx; document.querySelectorAll('.pic-chip').forEach((c, i) => c.classList.toggle('active', i === idx));
-      const sets = [
-        `<circle data-n="3" onclick="fillPart(this)" cx="150" cy="155" r="95" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><ellipse data-n="1" onclick="fillPart(this)" cx="75" cy="160" rx="30" ry="55" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><ellipse data-n="1" onclick="fillPart(this)" cx="225" cy="160" rx="30" ry="55" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="2" onclick="fillPart(this)" cx="120" cy="125" r="24" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="2" onclick="fillPart(this)" cx="180" cy="125" r="24" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><ellipse data-n="4" onclick="fillPart(this)" cx="150" cy="205" rx="42" ry="32" fill="#FFF" stroke="#1E293B" stroke-width="3"/><polygon data-n="5" onclick="fillPart(this)" points="140,148 160,148 150,166" fill="#FFF" stroke="#1E293B" stroke-width="3"/>`,
-        `<ellipse data-n="1" onclick="fillPart(this)" cx="100" cy="115" rx="52" ry="42" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><ellipse data-n="1" onclick="fillPart(this)" cx="200" cy="115" rx="52" ry="42" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><ellipse data-n="2" onclick="fillPart(this)" cx="105" cy="195" rx="42" ry="36" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><ellipse data-n="2" onclick="fillPart(this)" cx="195" cy="195" rx="42" ry="36" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><rect data-n="4" onclick="fillPart(this)" x="140" y="85" width="20" height="145" rx="10" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="3" onclick="fillPart(this)" cx="150" cy="75" r="16" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>`,
-        `<circle data-n="1" onclick="fillPart(this)" cx="150" cy="85" r="36" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="1" onclick="fillPart(this)" cx="150" cy="215" r="36" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="2" onclick="fillPart(this)" cx="85" cy="150" r="36" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="2" onclick="fillPart(this)" cx="215" cy="150" r="36" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="4" onclick="fillPart(this)" cx="105" cy="105" r="32" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="5" onclick="fillPart(this)" cx="195" cy="195" r="32" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="3" onclick="fillPart(this)" cx="150" cy="150" r="40" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>`
-      ];
-      document.getElementById('happySvgStage').innerHTML = `<svg class="color-svg" viewBox="0 0 300 300"><rect width="300" height="300" fill="#FFFDF7"/>${sets[idx % sets.length]}<text x="100" y="120" font-size="14" font-weight="bold" text-anchor="middle" fill="#334155">1</text><text x="200" y="120" font-size="14" font-weight="bold" text-anchor="middle" fill="#334155">1</text><text x="115" y="185" font-size="14" font-weight="bold" text-anchor="middle" fill="#334155">2</text><text x="150" y="155" font-size="14" font-weight="bold" text-anchor="middle" fill="#334155">3</text><text x="150" y="210" font-size="14" font-weight="bold" text-anchor="middle" fill="#334155">4</text><text x="150" y="285" font-size="14" font-weight="bold" text-anchor="middle" fill="#FF6B4A">${HAPPY_PICS[idx]} (#${idx+1}/15)</text></svg>`;
+    // SIMPLE COLORING (12 SIMPLE DRAWINGS + CHECKERED HIGHLIGHT + ZOOM)
+    const DEFAULT_SIMPLE_PICS = [
+      { name: "🌹 Rose", svg: `<path data-n="1" onclick="fillPart(this)" d="M150,70 C190,70 215,105 215,140 C215,180 185,205 150,205 C115,205 85,180 85,140 C85,105 110,70 150,70 Z" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="2" onclick="fillPart(this)" cx="150" cy="135" r="35" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><rect data-n="4" onclick="fillPart(this)" x="144" y="205" width="12" height="75" rx="6" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><ellipse data-n="4" onclick="fillPart(this)" cx="115" cy="240" rx="28" ry="14" transform="rotate(-20 115 240)" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><ellipse data-n="4" onclick="fillPart(this)" cx="185" cy="235" rx="28" ry="14" transform="rotate(20 185 235)" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>` },
+      { name: "🦄 Unicorn", svg: `<ellipse data-n="2" onclick="fillPart(this)" cx="155" cy="175" rx="58" ry="42" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="2" onclick="fillPart(this)" cx="105" cy="120" r="34" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><polygon data-n="5" onclick="fillPart(this)" points="98,88 112,88 105,45" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><path data-n="1" onclick="fillPart(this)" d="M132,95 Q175,90 170,135 Q145,135 132,95 Z" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><path data-n="3" onclick="fillPart(this)" d="M210,165 Q255,145 245,195 Q220,200 210,165 Z" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><rect data-n="4" onclick="fillPart(this)" x="115" y="210" width="18" height="48" rx="8" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><rect data-n="4" onclick="fillPart(this)" x="175" y="210" width="18" height="48" rx="8" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>` },
+      { name: "🐼 Panda", svg: `<circle data-n="1" onclick="fillPart(this)" cx="95" cy="85" r="24" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="1" onclick="fillPart(this)" cx="205" cy="85" r="24" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="2" onclick="fillPart(this)" cx="150" cy="155" r="78" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><ellipse data-n="3" onclick="fillPart(this)" cx="122" cy="145" rx="18" ry="22" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><ellipse data-n="3" onclick="fillPart(this)" cx="178" cy="145" rx="18" ry="22" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><ellipse data-n="5" onclick="fillPart(this)" cx="150" cy="188" rx="24" ry="16" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>` },
+      { name: "🦋 Butterfly", svg: `<ellipse data-n="1" onclick="fillPart(this)" cx="100" cy="115" rx="50" ry="40" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><ellipse data-n="1" onclick="fillPart(this)" cx="200" cy="115" rx="50" ry="40" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><ellipse data-n="2" onclick="fillPart(this)" cx="105" cy="195" rx="40" ry="34" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><ellipse data-n="2" onclick="fillPart(this)" cx="195" cy="195" rx="40" ry="34" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><rect data-n="4" onclick="fillPart(this)" x="141" y="85" width="18" height="145" rx="9" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="3" onclick="fillPart(this)" cx="150" cy="75" r="15" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>` },
+      { name: "🍎 Apple", svg: `<path data-n="1" onclick="fillPart(this)" d="M150,95 C195,80 230,115 225,175 C220,230 180,255 150,245 C120,255 80,230 75,175 C70,115 105,80 150,95 Z" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><rect data-n="3" onclick="fillPart(this)" x="144" y="55" width="12" height="38" rx="5" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><ellipse data-n="4" onclick="fillPart(this)" cx="182" cy="72" rx="28" ry="13" transform="rotate(-18 182 72)" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>` },
+      { name: "👑 Crown", svg: `<polygon data-n="2" onclick="fillPart(this)" points="65,215 235,215 250,105 195,155 150,85 105,155 50,105" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><rect data-n="1" onclick="fillPart(this)" x="65" y="215" width="170" height="28" rx="8" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="3" onclick="fillPart(this)" cx="150" cy="175" r="16" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="5" onclick="fillPart(this)" cx="105" cy="185" r="12" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="5" onclick="fillPart(this)" cx="195" cy="185" r="12" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>` },
+      { name: "🐠 Fish", svg: `<ellipse data-n="3" onclick="fillPart(this)" cx="145" cy="150" rx="75" ry="52" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><polygon data-n="1" onclick="fillPart(this)" points="215,150 265,105 265,195" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><polygon data-n="2" onclick="fillPart(this)" points="135,98 165,65 175,102" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="5" onclick="fillPart(this)" cx="105" cy="138" r="12" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>` },
+      { name: "🌞 Sun", svg: `<circle data-n="2" onclick="fillPart(this)" cx="150" cy="150" r="65" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><polygon data-n="1" onclick="fillPart(this)" points="150,42 134,76 166,76" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><polygon data-n="1" onclick="fillPart(this)" points="150,258 134,224 166,224" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><polygon data-n="1" onclick="fillPart(this)" points="42,150 76,134 76,166" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><polygon data-n="1" onclick="fillPart(this)" points="258,150 224,134 224,166" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>` },
+      { name: "🏠 House", svg: `<polygon data-n="1" onclick="fillPart(this)" points="150,65 65,145 235,145" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><rect data-n="2" onclick="fillPart(this)" x="85" y="145" width="130" height="105" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><rect data-n="5" onclick="fillPart(this)" x="132" y="185" width="36" height="65" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><rect data-n="3" onclick="fillPart(this)" x="100" y="165" width="24" height="24" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>` },
+      { name: "🍦 Cone", svg: `<polygon data-n="2" onclick="fillPart(this)" points="105,155 195,155 150,265" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="1" onclick="fillPart(this)" cx="150" cy="130" r="46" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="5" onclick="fillPart(this)" cx="150" cy="85" r="32" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>` },
+      { name: "🐢 Turtle", svg: `<path data-n="4" onclick="fillPart(this)" d="M85,175 A65,55 0 0,1 215,175 Z" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="2" onclick="fillPart(this)" cx="235" cy="160" r="22" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><rect data-n="3" onclick="fillPart(this)" x="100" y="175" width="24" height="32" rx="10" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><rect data-n="3" onclick="fillPart(this)" x="176" y="175" width="24" height="32" rx="10" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>` },
+      { name: "🐱 Kitty", svg: `<polygon data-n="1" onclick="fillPart(this)" points="92,115 102,65 132,98" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><polygon data-n="1" onclick="fillPart(this)" points="208,115 198,65 168,98" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="2" onclick="fillPart(this)" cx="150" cy="155" r="68" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="3" onclick="fillPart(this)" cx="128" cy="145" r="12" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="3" onclick="fillPart(this)" cx="172" cy="145" r="12" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><polygon data-n="5" onclick="fillPart(this)" points="142,165 158,165 150,176" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>` }
+    ];
+    let activeNum = 1, activeHex = '#FF6B4A', curHappyIdx = 0, simpleZoom = 1;
+    function getSimplePics() {
+      const custom = (typeof ownerData !== 'undefined' && ownerData.customPics && ownerData.customPics.length > 0) ? ownerData.customPics : [];
+      return [...custom, ...DEFAULT_SIMPLE_PICS];
+    }
+    function initSimpleColoring() {
+      document.getElementById('simpleGalleryView').classList.remove('hidden');
+      document.getElementById('simpleCanvasView').classList.add('hidden');
+      const pics = getSimplePics();
+      document.getElementById('simplePicGrid').innerHTML = pics.map((p, i) => `
+        <div class="simple-thumb" onclick="openSimpleArt(${i})">
+          <svg viewBox="0 0 300 300" style="width:100%;height:110px;">${p.svg}</svg>
+          <div style="font-family:'Fredoka',sans-serif;font-size:14px;margin-top:4px;">${p.name}</div>
+        </div>`).join('');
+    }
+    function backToSimpleGallery() { playTone('pop'); initSimpleColoring(); }
+    function zoomSimpleArt(delta) {
+      playTone('pop'); simpleZoom = Math.min(1.8, Math.max(1, +(simpleZoom + delta).toFixed(1)));
+      const svg = document.querySelector('#happySvgStage svg'); if (svg) svg.style.transform = `scale(${simpleZoom})`;
+    }
+    function selectPaintNum(n, hex, btn) {
+      playTone('pop'); activeNum = n; activeHex = hex;
+      document.querySelectorAll('.num-swatch').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+      highlightMatchingParts();
+    }
+    function highlightMatchingParts() {
+      document.querySelectorAll('#happySvgStage [data-n]').forEach(el => {
+        if (!el.getAttribute('data-done')) {
+          el.setAttribute('fill', parseInt(el.getAttribute('data-n')) === activeNum ? 'url(#checkPat)' : '#FFF');
+        }
+      });
+    }
+    function openSimpleArt(idx) {
+      playTone('pop'); curHappyIdx = idx; simpleZoom = 1;
+      const p = getSimplePics()[idx];
+      document.getElementById('activePicTitle').innerText = p.name;
+      document.getElementById('simpleGalleryView').classList.add('hidden');
+      document.getElementById('simpleCanvasView').classList.remove('hidden');
+      document.getElementById('happySvgStage').innerHTML = `<svg class="color-svg" viewBox="0 0 300 300"><defs><pattern id="checkPat" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#CBD5E1"/><rect x="5" y="5" width="5" height="5" fill="#CBD5E1"/><rect x="5" width="5" height="5" fill="#F1F5F9"/><rect y="5" width="5" height="5" fill="#F1F5F9"/></pattern></defs><rect width="300" height="300" fill="#FFFDF7"/>${p.svg}</svg>`;
+      document.querySelectorAll('#happySvgStage [data-n]').forEach(el => {
+        const b = el.getBBox(), txt = document.createElementNS('http://w3.org', 'text');
+        txt.setAttribute('x', b.x + b.width / 2); txt.setAttribute('y', b.y + b.height / 2 + 5);
+        txt.setAttribute('font-size', '14'); txt.setAttribute('font-weight', 'bold'); txt.setAttribute('text-anchor', 'middle');
+        txt.setAttribute('fill', '#334155'); txt.style.pointerEvents = 'none'; txt.textContent = el.getAttribute('data-n');
+        el.parentNode.appendChild(txt);
+      });
+      highlightMatchingParts();
     }
     function fillPart(el) {
-      if (parseInt(el.getAttribute('data-n')) === activeNum && el.getAttribute('fill') === '#FFF') {
-        playTone('pop'); el.setAttribute('fill', activeHex); starCoins += 2; document.getElementById('coinBadge').innerText = `⭐ ${starCoins}`;
-        const left = document.querySelectorAll('#happySvgStage [data-n][fill="#FFF"]').length;
-        if (left === 0) showAchieverCard(`Master Colorist (${HAPPY_PICS[curHappyIdx]})`, 15);
+      if (parseInt(el.getAttribute('data-n')) === activeNum && !el.getAttribute('data-done')) {
+        playTone('pop'); el.setAttribute('fill', activeHex); el.setAttribute('data-done', '1');
+        starCoins += 2; document.getElementById('coinBadge').innerText = `⭐ ${starCoins}`;
+        const left = document.querySelectorAll('#happySvgStage [data-n]:not([data-done])').length;
+        if (left === 0) showAchieverCard(`Master Colorist (${getSimplePics()[curHappyIdx].name})`, 15);
       }
     }
-    function resetHappyArt() { playTone('pop'); loadHappyArt(curHappyIdx); }
+    function resetHappyArt() { playTone('pop'); openSimpleArt(curHappyIdx); }
 
     // SPIN WHEEL (STRICT 2 SPINS PER DAY LIMIT)
     const WHEEL_SLICES = [{ label: "+15 ⭐", color: "#FF6B4A", pts: 15, msg: "🎁 Won +15 ⭐ Coins!" },{ label: "+25 ⭐", color: "#3B82F6", pts: 25, msg: "🎁 Won +25 ⭐ Coins!" },{ label: "+10 ⭐", color: "#22C55E", pts: 10, msg: "🎁 Won +10 ⭐ Coins!" },{ label: "+50 ⭐", color: "#A855F7", pts: 50, msg: "🎉 JACKPOT +50 ⭐ Coins!" },{ label: "+20 ⭐", color: "#F59E0B", pts: 20, msg: "🎁 Won +20 ⭐ Coins!" },{ label: "+30 ⭐", color: "#EC4899", pts: 30, msg: "🎁 Won +30 ⭐ Coins!" }];
@@ -492,62 +593,125 @@
         }
       }
       requestAnimationFrame(anim);
-    }
-        // GLASS TEST-TUBE COLOR MIXER LAB + ACHIEVER CARD
+  }
+    // 12-COLOR RANDOM GLASS TEST-TUBE LAB + ACHIEVER CARD
     function tubeSvg(hex, lbl) {
-      return `<div style="display:inline-flex;flex-direction:column;align-items:center;"><svg width="46" height="86" viewBox="0 0 50 90"><rect x="12" y="10" width="26" height="72" rx="13" fill="#FFF" stroke="#334155" stroke-width="3.5"/><rect x="15" y="34" width="20" height="45" rx="10" fill="${hex}"/><rect x="8" y="6" width="34" height="6" rx="3" fill="#94A3B8"/></svg><span style="font-size:11px;font-weight:800;">${lbl}</span></div>`;
+      return `<div style="display:inline-flex;flex-direction:column;align-items:center;"><svg width="44" height="82" viewBox="0 0 50 90"><rect x="12" y="10" width="26" height="72" rx="13" fill="#FFF" stroke="#334155" stroke-width="3.5"/><rect x="15" y="34" width="20" height="45" rx="10" fill="${hex}"/><rect x="8" y="6" width="34" height="6" rx="3" fill="#94A3B8"/></svg><span style="font-size:11px;font-weight:800;">${lbl}</span></div>`;
     }
     const TUBE_QUIZ = [
       { c1: "#EF4444", n1: "Red", c2: "#FACC15", n2: "Yellow", opts: [{hex:"#F97316",name:"Orange"},{hex:"#22C55E",name:"Green"},{hex:"#A855F7",name:"Purple"}], ans: 0 },
       { c1: "#3B82F6", n1: "Blue", c2: "#FACC15", n2: "Yellow", opts: [{hex:"#A855F7",name:"Purple"},{hex:"#22C55E",name:"Green"},{hex:"#92400E",name:"Brown"}], ans: 1 },
-      { c1: "#EF4444", n1: "Red", c2: "#3B82F6", n2: "Blue", opts: [{hex:"#F97316",name:"Orange"},{hex:"#22C55E",name:"Green"},{hex:"#A855F7",name:"Purple"}], ans: 2 }
+      { c1: "#EF4444", n1: "Red", c2: "#3B82F6", n2: "Blue", opts: [{hex:"#F97316",name:"Orange"},{hex:"#22C55E",name:"Green"},{hex:"#A855F7",name:"Purple"}], ans: 2 },
+      { c1: "#EF4444", n1: "Red", c2: "#FFFFFF", n2: "White", opts: [{hex:"#F472B6",name:"Pink"},{hex:"#FACC15",name:"Yellow"},{hex:"#38BDF8",name:"Sky"}], ans: 0 },
+      { c1: "#1E293B", n1: "Black", c2: "#FFFFFF", n2: "White", opts: [{hex:"#92400E",name:"Brown"},{hex:"#94A3B8",name:"Grey"},{hex:"#3B82F6",name:"Blue"}], ans: 1 },
+      { c1: "#3B82F6", n1: "Blue", c2: "#FFFFFF", n2: "White", opts: [{hex:"#F472B6",name:"Pink"},{hex:"#22C55E",name:"Green"},{hex:"#38BDF8",name:"Sky Blue"}], ans: 2 },
+      { c1: "#22C55E", n1: "Green", c2: "#FFFFFF", n2: "White", opts: [{hex:"#6EE7B7",name:"Mint"},{hex:"#F97316",name:"Orange"},{hex:"#EF4444",name:"Red"}], ans: 0 },
+      { c1: "#EF4444", n1: "Red", c2: "#22C55E", n2: "Green", opts: [{hex:"#38BDF8",name:"Sky"},{hex:"#92400E",name:"Brown"},{hex:"#F472B6",name:"Pink"}], ans: 1 },
+      { c1: "#F97316", n1: "Orange", c2: "#FFFFFF", n2: "White", opts: [{hex:"#A855F7",name:"Purple"},{hex:"#22C55E",name:"Green"},{hex:"#FDBA74",name:"Peach"}], ans: 2 },
+      { c1: "#A855F7", n1: "Purple", c2: "#FFFFFF", n2: "White", opts: [{hex:"#D8B4FE",name:"Lavender"},{hex:"#EF4444",name:"Red"},{hex:"#FACC15",name:"Yellow"}], ans: 0 },
+      { c1: "#FACC15", n1: "Yellow", c2: "#22C55E", n2: "Green", opts: [{hex:"#F472B6",name:"Pink"},{hex:"#A3E635",name:"Lime"},{hex:"#1E293B",name:"Black"}], ans: 1 },
+      { c1: "#3B82F6", n1: "Blue", c2: "#22C55E", n2: "Green", opts: [{hex:"#F97316",name:"Orange"},{hex:"#EF4444",name:"Red"},{hex:"#14B8A6",name:"Teal"}], ans: 2 }
     ];
-    let curMix = 0, mixWins = 0;
+    let lastMixIdx = -1, currentMixQ = null, mixWins = 0;
     function nextMixerRound() {
-      const q = TUBE_QUIZ[curMix % TUBE_QUIZ.length];
-      document.getElementById('mixerQuestion').innerHTML = `<div style="display:flex;align-items:center;justify-content:center;gap:14px;">${tubeSvg(q.c1, q.n1)}<span style="font-size:26px;font-weight:800;">+</span>${tubeSvg(q.c2, q.n2)}<span style="font-size:26px;font-weight:800;">= ?</span></div>`;
+      let idx = Math.floor(Math.random() * TUBE_QUIZ.length);
+      if (idx === lastMixIdx) idx = (idx + 1) % TUBE_QUIZ.length;
+      lastMixIdx = idx; currentMixQ = TUBE_QUIZ[idx];
+      document.getElementById('mixerQuestion').innerHTML = `<div style="display:flex;align-items:center;justify-content:center;gap:14px;">${tubeSvg(currentMixQ.c1, currentMixQ.n1)}<span style="font-size:26px;font-weight:800;">+</span>${tubeSvg(currentMixQ.c2, currentMixQ.n2)}<span style="font-size:26px;font-weight:800;">= ?</span></div>`;
       document.getElementById('mixerFeedback').innerText = "";
-      document.getElementById('mixerOptions').innerHTML = q.opts.map((o, i) => `<button class="btn-3d btn-outline" style="margin:0;padding:8px 4px;flex-direction:column;" onclick="checkMix(${i})">${tubeSvg(o.hex, o.name)}</button>`).join('');
+      document.getElementById('mixerOptions').innerHTML = currentMixQ.opts.map((o, i) => `<button class="btn-3d btn-outline" style="margin:0;padding:8px 4px;flex-direction:column;" onclick="checkMix(${i})">${tubeSvg(o.hex, o.name)}</button>`).join('');
     }
     function checkMix(i) {
-      const q = TUBE_QUIZ[curMix % TUBE_QUIZ.length];
-      if (i === q.ans) {
+      if (i === currentMixQ.ans) {
         playTone('celebrate'); starCoins += 10; mixWins++; document.getElementById('coinBadge').innerText = `⭐ ${starCoins}`;
         document.getElementById('mixerFeedback').innerText = "🎉 Perfect Mix! +10 ⭐ Coins!";
-        if (mixWins % 3 === 0) showAchieverCard("Master Color Scientist 🧪", 30);
-        curMix++; setTimeout(nextMixerRound, 1000);
-      } else { playTone('pop'); document.getElementById('mixerFeedback').innerText = "❌ Try another test tube!"; }
+        if (mixWins % 4 === 0) showAchieverCard("Master Color Scientist 🧪", 30);
+        setTimeout(nextMixerRound, 950);
+      } else { playTone('alarm'); document.getElementById('mixerFeedback').innerText = "❌ Try another test tube!"; }
     }
 
-    // SPOT THE ODD SKETCH + ACHIEVER CARD
-    let spotScore = 0, spotTime = 15, spotTimer = null;
-    function startSpotGame() {
-      spotScore = 0; spotTime = 15; playTone('pop'); document.getElementById('spotStartBtn').classList.add('hidden');
-      renderSpotBoard(); clearInterval(spotTimer);
-      spotTimer = setInterval(() => {
-        spotTime--; document.getElementById('spotTimerTxt').innerText = `⏱️ Time: ${spotTime}s | Score: ${spotScore}`;
-        if (spotTime <= 0) {
-          clearInterval(spotTimer); starCoins += spotScore * 2; document.getElementById('coinBadge').innerText = `⭐ ${starCoins}`;
-          document.getElementById('spotGrid').innerHTML = `<div style="grid-column:1/-1;padding:16px;font-weight:800;">🏁 Time Up! Score: ${spotScore}</div>`;
-          document.getElementById('spotStartBtn').classList.remove('hidden');
-          if (spotScore >= 5) showAchieverCard(`Eagle Eye Artist (Score ${spotScore}) ⚡`, spotScore * 2);
+    // MEMORY FLIP & SHUFFLE GAME + ACHIEVER CARD
+    let memCards = [], memFlipped = [], memMatched = 0, memLocked = true;
+    function startMemoryGame() {
+      playTone('pop'); memMatched = 0; memFlipped = []; memLocked = true;
+      const icons = ["🐼", "🌹", "🦄", "🎨", "🦋", "👑"];
+      memCards = [...icons, ...icons].sort(() => Math.random() - 0.5);
+      document.getElementById('memStatusTxt').innerText = "👀 Watch closely! Memorize the cards...";
+      renderMemoryBoard(true);
+      setTimeout(() => {
+        memCards.sort(() => Math.random() - 0.5);
+        renderMemoryBoard(false);
+        memLocked = false;
+        document.getElementById('memStatusTxt').innerText = "🃏 Shuffled! Tap 2 matching cards!";
+      }, 2400);
+    }
+    function renderMemoryBoard(showAll) {
+      document.getElementById('memoryBoard').innerHTML = memCards.map((icon, i) => `
+        <div class="mem-card ${showAll ? 'open' : ''}" id="mc-${i}" onclick="flipMemCard(${i})">${showAll ? icon : '❓'}</div>`).join('');
+    }
+    function flipMemCard(i) {
+      const el = document.getElementById(`mc-${i}`);
+      if (memLocked || !el || el.classList.contains('open') || el.classList.contains('matched')) return;
+      playTone('pop'); el.classList.add('open'); el.innerText = memCards[i];
+      memFlipped.push(i);
+      if (memFlipped.length === 2) {
+        memLocked = true;
+        const [a, b] = memFlipped;
+        if (memCards[a] === memCards[b]) {
+          playTone('celebrate');
+          document.getElementById(`mc-${a}`).classList.add('matched');
+          document.getElementById(`mc-${b}`).classList.add('matched');
+          memMatched += 2; memFlipped = []; memLocked = false;
+          starCoins += 5; document.getElementById('coinBadge').innerText = `⭐ ${starCoins}`;
+          if (memMatched === memCards.length) showAchieverCard("Memory Master Artist 🃏", 25);
+        } else {
+          setTimeout(() => {
+            [a, b].forEach(idx => { const c = document.getElementById(`mc-${idx}`); c.classList.remove('open'); c.innerText = '❓'; });
+            memFlipped = []; memLocked = false;
+          }, 700);
         }
-      }, 1000);
-    }
-    function renderSpotBoard() {
-      const pairs = [["🦉","🐱"],["🎨","🖌️"],["🌸","🌻"],["🚀","🛸"],["🧁","🍩"]], p = pairs[spotScore % pairs.length], odd = Math.floor(Math.random() * 9);
-      document.getElementById('spotGrid').innerHTML = Array.from({length: 9}, (_, i) => `<button class="btn-3d btn-outline" style="margin:0;font-size:28px;padding:14px;" onclick="pickSpot(${i===odd})">${i===odd?p[1]:p[0]}</button>`).join('');
-    }
-    function pickSpot(ok) { if (ok && spotTime > 0) { playTone('pop'); spotScore++; document.getElementById('spotTimerTxt').innerText = `⏱️ Time: ${spotTime}s | Score: ${spotScore}`; renderSpotBoard(); } }
-
-    // SMART ACCURACY CHECKER (CIRCLES ON ACTUAL SKETCH LINES) + WHATSAPP SHARE
+      }
+      }    // SMART ACCURACY CHECKER + 360° 3-MOOD PANDA HERO (CUTE, COOL, DEEP ART)
     function loadImage(event, type) {
       const file = event.target.files[0]; if (!file) return; playTone('pop'); const r = new FileReader();
       r.onload = e => { const img = new Image(); img.onload = () => { if (type === 'ref') { refImg = img; document.getElementById('preview-ref').innerHTML = `<img src="${e.target.result}"><span>✅</span>`; } else { drawImg = img; document.getElementById('preview-draw').innerHTML = `<img src="${e.target.result}"><span>✅</span>`; } }; img.src = e.target.result; };
       r.readAsDataURL(file);
     }
+
+    function renderDynamicPandaHero(mood) {
+      let extraFace = '', extraProp = '', titleTxt = '';
+      if (mood === 'cute') {
+        extraFace = `<circle cx="44" cy="52" r="9" fill="#1E3A8A"/><circle cx="76" cy="52" r="9" fill="#1E3A8A"/><circle cx="47" cy="48" r="4.5" fill="#FFF" class="star-twinkle"/><circle cx="73" cy="48" r="4.5" fill="#FFF" class="star-twinkle"/><ellipse cx="32" cy="65" rx="8.5" ry="5" fill="#F472B6"/>`;
+        extraProp = `<text x="14" y="36" font-size="16" class="star-twinkle">💖</text><text x="92" y="34" font-size="16" class="star-twinkle">✨</text>`;
+        titleTxt = lang === 'hi' ? 'कितना प्यारा बनाया कलाकार! 💖' : 'So Cute Artist! 💖';
+      } else if (mood === 'cool') {
+        extraFace = `<rect x="30" y="44" width="26" height="15" rx="5" fill="#0F172A"/><rect x="64" y="44" width="26" height="15" rx="5" fill="#0F172A"/><line x1="56" y1="50" x2="64" y2="50" stroke="#0F172A" stroke-width="4"/><line x1="34" y1="47" x2="42" y2="55" stroke="#38BDF8" stroke-width="2"/>`;
+        extraProp = `<g class="brush-twirl"><line x1="78" y1="65" x2="112" y2="38" stroke="#D97706" stroke-width="5" stroke-linecap="round"/><path d="M108,40 Q117,26 119,36 Q113,44 108,40 Z" fill="#FF6B4A"/></g>`;
+        titleTxt = lang === 'hi' ? 'आगे बढ़ते रहो कलाकार! 😎' : 'Keep Going Artist! 😎';
+      } else {
+        extraFace = `<circle cx="44" cy="52" r="7" fill="#1E293B"/><circle cx="76" cy="52" r="7" fill="#1E293B"/><circle cx="46" cy="49" r="3" fill="#FFF"/><circle cx="74" cy="49" r="3" fill="#FFF"/>`;
+        extraProp = `<ellipse cx="26" cy="76" rx="14" ry="10" fill="#FDE047" stroke="#1E293B" stroke-width="2.5"/><circle cx="22" cy="74" r="2.5" fill="#EF4444"/><circle cx="30" cy="77" r="2.5" fill="#3B82F6"/><text x="92" y="34" font-size="16" class="star-twinkle">🎨</text>`;
+        titleTxt = lang === 'hi' ? 'सच्चे महान कलाकार! 🎨' : 'True Master Artist! 🎨';
+      }
+      document.getElementById('dynamicPandaHero').innerHTML = `
+        <svg class="panda-spin-in" width="118" height="118" viewBox="0 0 120 120" style="margin:0 auto;">
+          <circle cx="30" cy="30" r="16" fill="#1E293B"/><circle cx="90" cy="30" r="16" fill="#1E293B"/>
+          <ellipse cx="60" cy="86" rx="28" ry="24" fill="#FFF" stroke="#1E293B" stroke-width="4"/>
+          <path d="M35,76 Q60,86 85,76 L82,92 Q60,98 38,92 Z" fill="#1E293B"/>
+          <ellipse cx="60" cy="56" rx="38" ry="34" fill="#FFF" stroke="#1E293B" stroke-width="4"/>
+          <ellipse cx="44" cy="52" rx="12" ry="14" fill="#1E293B"/><ellipse cx="76" cy="52" rx="12" ry="14" fill="#1E293B"/>
+          ${extraFace}
+          <ellipse cx="88" cy="65" rx="8" ry="4.5" fill="#FDA4AF" opacity="0.85"/>
+          <ellipse cx="60" cy="62" rx="5.5" ry="4" fill="#1E293B"/>
+          <path d="M51,69 Q60,77 69,69" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M38,28 Q60,12 82,28 Q72,34 38,28 Z" fill="#FF6B4A" stroke="#1E293B" stroke-width="3.5"/>
+          ${extraProp}
+        </svg>
+        <div style="font-family:'Fredoka',sans-serif;font-size:18px;color:#1E293B;margin-top:4px;">${titleTxt}</div>`;
+    }
+
     function analyzeDrawing() {
-      if (!refImg || !drawImg) return alert('Please upload both photos first!');
+      if (!refImg || !drawImg) return alert('Please upload Original Photo and capture Live Sketch first!');
       playTone('celebrate'); const size = 64, c1 = document.createElement('canvas'), c2 = document.createElement('canvas'); c1.width = c2.width = size; c1.height = c2.height = size;
       const ctx1 = c1.getContext('2d'), ctx2 = c2.getContext('2d'); ctx1.drawImage(refImg, 0, 0, size, size); ctx2.drawImage(drawImg, 0, 0, size, size);
       const d1 = ctx1.getImageData(0, 0, size, size).data, d2 = ctx2.getImageData(0, 0, size, size).data;
@@ -568,14 +732,20 @@
       }
       finalScore = Math.min(98, Math.max(48, Math.round(totalMatch / 16))); comboCount++; starCoins += 15;
       document.getElementById('coinBadge').innerText = `⭐ ${starCoins}`; document.getElementById('streakBadge').innerText = `🔥 x${comboCount}`;
-      document.getElementById('score-text').innerText = `${finalScore}%`; document.getElementById('combo-text').innerText = `x${comboCount}`;
-      document.getElementById('vibe-text').innerText = (finalScore >= 82 ? ["Attractive! ✨", "Cute! 💖"] : ["Cute! 💖", "Deep Art! 🎨"])[finalScore % 2];
-      hideAllScreens(); document.getElementById('screen-result').classList.remove('hidden'); renderComparison();
+      document.getElementById('score-text').innerText = `${finalScore}%`;
+      const moods = ['cute', 'cool', 'deep'], chosenMood = moods[finalScore % 3];
+      document.getElementById('vibe-text').innerText = chosenMood === 'cute' ? 'Cute! 💖' : (chosenMood === 'cool' ? 'Cool! 😎' : 'Deep Art! 🎨');
+      const boostMsg = lang === 'hi' ? 'आगे बढ़ते रहो कलाकार! 🚀' : 'Keep Going Artist! 🚀';
+      document.getElementById('boost-text').innerText = boostMsg;
+      speakPanda(boostMsg, lang === 'hi');
+      hideAllScreens(); document.getElementById('screen-result').classList.remove('hidden');
+      renderDynamicPandaHero(chosenMood); renderComparison();
     }
+
     function renderComparison() {
       const canvas = document.getElementById('resultCanvas'), ctx = canvas.getContext('2d');
       ctx.fillStyle = "#FF6B4A"; ctx.fillRect(0, 0, 320, 48); ctx.fillStyle = "#FFF"; ctx.font = "bold 15px Fredoka, sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(`🎨 ${userName} • ${finalScore}% Match (Combo x${comboCount})`, 160, 30);
+      ctx.fillText(`🐼 ${userName} • ${finalScore}% Match (Combo x${comboCount})`, 160, 30);
       ctx.drawImage(drawImg, 0, 48, 320, 312); ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 5; ctx.strokeRect(4, 52, 312, 304);
       const cellW = 320 / 4, cellH = 312 / 4;
       diffZones.slice(0, 5).forEach(z => {
@@ -586,22 +756,22 @@
     }
     function downloadReportCard() { playTone('pop'); const l = document.createElement('a'); l.download = `${userName}_ChitraCheck_${finalScore}.png`; l.href = document.getElementById('resultCanvas').toDataURL('image/png'); document.body.appendChild(l); l.click(); document.body.removeChild(l); }
     function shareChallenge() {
-      playTone('pop'); const txt = `🎨 I scored ${finalScore}% on ChitraCheck! Can you beat my Art Combo (x${comboCount})? Try it free: https://vercel.app`;
+      playTone('pop'); const txt = `🐼 I scored ${finalScore}% on ChitraCheck! Can you beat my Art Combo (x${comboCount})? Try it free: https://vercel.app`;
       if (navigator.share) navigator.share({ title: 'ChitraCheck Challenge', text: txt, url: 'https://vercel.app' }).catch(() => {});
       else window.location.href = `https://wa.me{encodeURIComponent(txt)}`;
     }
   </script>
-  <script>
+      <script>
     // =========================================================================
-    // 🔐 ਆਪਣੇ 3 ਗੁਪਤ ਪਾਸਵਰਡ ਇੱਥੇ ਲਿਖੋ (REPLACE THESE WITH YOUR OWN PASSWORDS)
+    // 🔐 अपने 3 गुप्त पासवर्ड यहाँ लिखें (REPLACE THESE WITH YOUR OWN PASSWORDS)
     // =========================================================================
     const SECURITY_KEYS = {
-      PIN_1: "@VED$2008",           // पहला पासवर्ड (First PIN)
-      OWL_PIN_2: "14216074@76%",     // उल्लू वाला दूसरा पासवर्ड (Owl Layer Password)
-      MASTER_KEY_3: "@NotingisImmortal18113"  // 24-घंटे लॉक खोलने की मास्टर की (Master Recovery Key)
+      PIN_1: "@VED$2008",           // पहला पासवर्ड (4-Tap Logo + 2-Tap Founder Photo के बाद)
+      OWL_PIN_2: "14216074@76%",     // दूसरा पासवर्ड (Hello Boss सलाम वाले पांडा के बाद)
+      MASTER_KEY_3: "NotingisImmortal18113"  // 24-घंटे लॉक खोलने की मास्टर की (Master Key)
     };
 
-    let logoTaps = 0, logoTapTimer = null, pin1Attempts = 0, owlAttempts = 0;
+    let logoTaps = 0, logoTapTimer = null, logoArmed = false, founderPhotoTaps = 0, pin1Attempts = 0, owlAttempts = 0;
 
     function isAdminLocked() {
       const lockUntil = parseInt(localStorage.getItem('cc_admin_lock_until') || '0');
@@ -609,10 +779,11 @@
     }
 
     function trigger24HourLock() {
+      playTone('alarm');
       const unlockTime = Date.now() + (24 * 60 * 60 * 1000);
       localStorage.setItem('cc_admin_lock_until', unlockTime.toString());
       document.getElementById('infoModal').classList.add('hidden');
-      document.getElementById('lockTimerDisplay').innerText = "Wrong Owl Password Twice! Admin Panel Locked for 24 Hours.";
+      document.getElementById('lockTimerDisplay').innerText = "Wrong Secret Password Twice! Admin Panel Locked for 24 Hours.";
       document.getElementById('redLockOverlay').classList.remove('hidden');
     }
 
@@ -620,7 +791,7 @@
       const val = document.getElementById('masterKeyInput').value.trim();
       if (val === SECURITY_KEYS.MASTER_KEY_3) {
         localStorage.removeItem('cc_admin_lock_until');
-        pin1Attempts = 0; owlAttempts = 0;
+        pin1Attempts = 0; owlAttempts = 0; logoArmed = false;
         document.getElementById('masterKeyInput').value = '';
         document.getElementById('redLockOverlay').classList.add('hidden');
         alert("✅ Master Key Accepted! Admin lock cleared.");
@@ -629,101 +800,152 @@
       }
     }
 
-    // LAYER 1: 5-TAP SECRET LOGO TRIGGER
+    // STEP 1: 4-TAP ON PANDA LOGO ARMS STAGE 1
     function handleLogoTap() {
       logoTaps++;
       clearTimeout(logoTapTimer);
-      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 1800);
-      if (logoTaps >= 5) {
+      logoTapTimer = setTimeout(() => { logoTaps = 0; }, 2000);
+      if (logoTaps >= 4) {
         logoTaps = 0;
+        logoArmed = true;
+        founderPhotoTaps = 0;
+      }
+    }
+
+    // STEP 2: 2-TAP ON FOUNDER PHOTO OPENS DETECTIVE PANDA LAYER 1
+    function handleFounderPhotoTap() {
+      if (!logoArmed) return;
+      founderPhotoTaps++;
+      if (founderPhotoTaps >= 2) {
+        founderPhotoTaps = 0;
+        logoArmed = false;
         if (isAdminLocked()) {
+          document.getElementById('infoModal').classList.add('hidden');
           document.getElementById('redLockOverlay').classList.remove('hidden');
           return;
         }
-        openLayer2PinBox();
+        openDetectiveLayer1(false);
       }
     }
 
-    // LAYER 2: FIRST PIN (2 ATTEMPTS)
-    function openLayer2PinBox() {
-      playTone('pop');
+    function toggleEyePass(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      btn.innerText = inp.type === 'password' ? '👁️' : '🙈';
+    }
+
+    // LAYER 1: DETECTIVE PANDA ASKS FIRST PASSWORD + THREAT ON WRONG ATTEMPT
+    function openDetectiveLayer1(isThreat) {
+      playTone(isThreat ? 'alarm' : 'pop');
+      const eyeColor = isThreat ? '#EF4444' : '#38BDF8';
+      const browSvg = isThreat
+        ? `<line x1="28" y1="36" x2="52" y2="44" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/><line x1="92" y1="36" x2="68" y2="44" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>`
+        : ``;
+      const msg = isThreat
+        ? "😠 Are you a liar?! If you are a liar, get off now! (1 chance left!)"
+        : "Who are you? Give me the password! 🔐";
+
       document.getElementById('modalContent').innerHTML = `
-        <div style="font-size:38px;margin-bottom:6px;">🔐</div>
-        <h3 style="font-family:'Fredoka',sans-serif;font-size:20px;margin-bottom:8px;">Security Layer 1</h3>
-        <input type="password" id="layer2PinInput" class="input-box" placeholder="Enter First PIN..." />
-        <button class="btn-3d btn-primary" onclick="verifyLayer2Pin()">Verify PIN ➡️</button>
+        <div class="panda-stage" style="background:#0F172A;color:#FFF;padding:12px;border-radius:18px;border:2px solid ${eyeColor};">
+          <svg class="panda-spin-in" width="90" height="90" viewBox="0 0 120 120" style="flex-shrink:0;">
+            <circle cx="30" cy="30" r="15" fill="#1E293B" stroke="#475569" stroke-width="2"/><circle cx="90" cy="30" r="15" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+            <ellipse cx="60" cy="58" rx="38" ry="34" fill="#FFF" stroke="#334155" stroke-width="4"/>
+            <rect x="28" y="44" width="28" height="16" rx="5" fill="#020617" stroke="${eyeColor}" stroke-width="2.5"/>
+            <rect x="64" y="44" width="28" height="16" rx="5" fill="#020617" stroke="${eyeColor}" stroke-width="2.5"/>
+            <line x1="56" y1="51" x2="64" y2="51" stroke="${eyeColor}" stroke-width="3"/>
+            ${browSvg}
+            <ellipse cx="60" cy="64" rx="5" ry="3.5" fill="#1E293B"/>
+            <path d="M50,73 Q60,68 70,73" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="speech-bubble" style="background:#1E293B;color:#FFF;border-color:${eyeColor};box-shadow:none;font-size:14px;">${msg}</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:12px;">
+          <input type="password" id="layer1PinInput" class="input-box" style="margin-bottom:0;" placeholder="Enter First Password..." />
+          <button class="icon-btn" style="padding:11px 12px;" onclick="toggleEyePass('layer1PinInput', this)">👁️</button>
+        </div>
+        <button class="btn-3d btn-primary" onclick="verifyDetectiveLayer1()">Verify Identity ➡️</button>
       `;
       document.getElementById('infoModal').classList.remove('hidden');
     }
 
-    function verifyLayer2Pin() {
-      const val = document.getElementById('layer2PinInput').value.trim();
+    function verifyDetectiveLayer1() {
+      const val = document.getElementById('layer1PinInput').value.trim();
       if (val === SECURITY_KEYS.PIN_1) {
         pin1Attempts = 0;
-        openLayer3OwlBox(false);
+        openHelloBossLayer2(false);
       } else {
         pin1Attempts++;
-        if (pin1Attempts >= 2) {
+        if (pin1Attempts === 1) {
+          openDetectiveLayer1(true);
+        } else {
           pin1Attempts = 0;
           forceCloseModal();
-          alert("🔒 Too many wrong attempts! Locked.");
-        } else {
-          alert("⚠️ Wrong PIN! Only 1 attempt left!");
+          alert("🚨 Access Denied! Intruder blocked.");
         }
       }
     }
-
-        // LAYER 3: ANIMATED OWL ASKS SECOND PASSWORD (2 ATTEMPTS -> ANGRY RED LOCK 24H)
-    function openLayer3OwlBox(isAngry) {
-      playTone('pop');
-      const bodyColor = isAngry ? "#EF4444" : "#10B981";
+    // LAYER 2: CONNECTED-ARM SALUTING "HELLO BOSS!" PANDA + 24H RED LOCK
+    function openHelloBossLayer2(isAngry) {
+      playTone(isAngry ? 'alarm' : 'celebrate');
+      const glow = isAngry ? '#EF4444' : '#FACC15';
       const browSvg = isAngry
-        ? `<line x1="25" y1="30" x2="46" y2="38" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/><line x1="75" y1="30" x2="54" y2="38" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>`
+        ? `<line x1="28" y1="36" x2="52" y2="44" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/><line x1="92" y1="36" x2="68" y2="44" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>`
         : ``;
       const msg = isAngry
-        ? "😠 GRRR! Wrong password! Last chance buddy!"
-        : "Hey buddy! Tell me the secret password again! 🔐";
+        ? "😠 GRRR! Wrong Boss Password! Last chance before 24h Red Lock!"
+        : "Hello Boss! Welcome back! Tell me the secret password again! 🕶️✨";
 
       document.getElementById('modalContent').innerHTML = `
-        <div class="owl-stage" style="margin-bottom:10px;">
-          <svg class="owl-mascot" style="width:90px;height:90px;" viewBox="0 0 100 100">
-            <ellipse cx="50" cy="58" rx="34" ry="36" fill="${bodyColor}" stroke="#1E293B" stroke-width="4"/>
-            <ellipse cx="50" cy="68" rx="22" ry="20" fill="#FEF3C7" stroke="#1E293B" stroke-width="3"/>
-            <circle cx="36" cy="44" r="13" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>
-            <circle cx="64" cy="44" r="13" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>
-            <circle cx="38" cy="44" r="6" fill="#1E293B"/><circle cx="62" cy="44" r="6" fill="#1E293B"/>
+        <div class="panda-stage" style="background:linear-gradient(135deg,#0F172A,#1E293B);color:#FFF;padding:12px;border-radius:18px;border:2.5px solid ${glow};">
+          <svg class="panda-spin-in" width="96" height="96" viewBox="0 0 120 120" style="flex-shrink:0;">
+            <circle cx="30" cy="30" r="15" fill="#1E293B" stroke="#475569" stroke-width="2"/><circle cx="90" cy="30" r="15" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+            <ellipse cx="60" cy="92" rx="28" ry="22" fill="#FFF" stroke="#334155" stroke-width="4"/>
+            <path d="M35,82 Q60,92 85,82 L82,98 Q60,104 38,98 Z" fill="#1E293B"/>
+            <path d="M84,84 Q106,72 96,46" fill="none" stroke="#1E293B" stroke-width="14" stroke-linecap="round"/>
+            <circle cx="95" cy="44" r="8" fill="#1E293B"/>
+            <ellipse cx="60" cy="56" rx="37" ry="33" fill="#FFF" stroke="#334155" stroke-width="4"/>
+            <circle cx="44" cy="50" r="7" fill="#1E3A8A"/><circle cx="76" cy="50" r="7" fill="#1E3A8A"/>
+            <circle cx="46" cy="47" r="3" fill="#FFF"/><circle cx="74" cy="47" r="3" fill="#FFF"/>
+            <rect x="28" y="53" width="28" height="14" rx="5" fill="#020617" stroke="${glow}" stroke-width="2"/>
+            <rect x="64" y="53" width="28" height="14" rx="5" fill="#020617" stroke="${glow}" stroke-width="2"/>
+            <line x1="56" y1="59" x2="64" y2="59" stroke="${glow}" stroke-width="2.5"/>
             ${browSvg}
-            <polygon points="44,54 56,54 50,64" fill="#FACC15" stroke="#1E293B" stroke-width="3"/>
+            <ellipse cx="60" cy="68" rx="5" ry="3.5" fill="#1E293B"/>
+            <path d="M51,74 Q60,81 69,74" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
           </svg>
-          <div class="speech-bubble" style="font-size:14px;">${msg}</div>
+          <div class="speech-bubble" style="background:#1E293B;color:#FFF;border-color:${glow};box-shadow:none;font-size:13.5px;">${msg}</div>
         </div>
-        <input type="password" id="layer3OwlInput" class="input-box" placeholder="Enter Owl Secret Password..." />
-        <button class="btn-3d btn-green" onclick="verifyLayer3Owl()">Unlock Owner Studio 🔓</button>
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:12px;">
+          <input type="password" id="layer2OwlInput" class="input-box" style="margin-bottom:0;" placeholder="Enter Boss Secret Password..." />
+          <button class="icon-btn" style="padding:11px 12px;" onclick="toggleEyePass('layer2OwlInput', this)">👁️</button>
+        </div>
+        <button class="btn-3d btn-green" onclick="verifyHelloBossLayer2()">Unlock Owner Studio 🔓</button>
       `;
       document.getElementById('infoModal').classList.remove('hidden');
     }
 
-    function verifyLayer3Owl() {
-      const val = document.getElementById('layer3OwlInput').value.trim();
+    function verifyHelloBossLayer2() {
+      const val = document.getElementById('layer2OwlInput').value.trim();
       if (val === SECURITY_KEYS.OWL_PIN_2) {
         owlAttempts = 0;
         openOwnerStudioDashboard();
       } else {
         owlAttempts++;
         if (owlAttempts === 1) {
-          openLayer3OwlBox(true);
+          openHelloBossLayer2(true);
         } else {
           owlAttempts = 0;
           trigger24HourLock();
         }
       }
-    }
+        }
 
-    // OWNER STUDIO DASHBOARD (MANAGE PRODUCTS, YOUTUBE VIDEOS & ADSENSE)
-    let ownerData = JSON.parse(localStorage.getItem('cc_owner_data') || '{"products":[],"videos":[],"ads":""}');
+            // OWNER STUDIO DASHBOARD PART A (LOAD & DISPLAY SAVED ITEMS)
+    let ownerData = JSON.parse(localStorage.getItem('cc_owner_data') || '{"products":[],"videos":[],"ads":"","customPics":[]}');
+    if (!ownerData.customPics) ownerData.customPics = [];
 
     function applyOwnerDataToSite() {
-      // 1. Render Products if added
       const hasProds = ownerData.products && ownerData.products.length > 0;
       document.getElementById('hubStoreSection').classList.toggle('hidden', !hasProds);
       document.getElementById('resultStoreSection').classList.toggle('hidden', !hasProds);
@@ -733,7 +955,6 @@
         document.getElementById('resultStoreList').innerHTML = html;
       }
 
-      // 2. Render YouTube Videos if added
       const hasVids = ownerData.videos && ownerData.videos.length > 0;
       document.getElementById('videoEmptyMsg').classList.toggle('hidden', hasVids);
       document.getElementById('inAppVideoPlayer').classList.toggle('hidden', !hasVids);
@@ -745,7 +966,6 @@
         document.getElementById('videoTopicList').innerHTML = '';
       }
 
-      // 3. Render AdSense if added
       ['ad-slot-1', 'ad-slot-2', 'ad-slot-3'].forEach(id => {
         const el = document.getElementById(id);
         if (ownerData.ads && ownerData.ads.trim()) { el.innerHTML = ownerData.ads; el.classList.remove('hidden'); }
@@ -759,17 +979,30 @@
       const ytId = match ? match[1] : '';
       if (ytId) document.getElementById('inAppVideoPlayer').src = `https://youtube.com{ytId}`;
       document.getElementById('openYtDirect').href = v.url;
-    }
-
+        }
+    // OWNER STUDIO DASHBOARD PART B (ADD & DELETE CONTROLS)
     function openOwnerStudioDashboard() {
       playTone('celebrate');
-      const prodList = ownerData.products.map((p, i) => `<div style="display:flex;justify-content:space-between;font-size:12px;background:#F8FAFC;padding:6px;border-radius:8px;margin-top:4px;"><span>${p.title} (${p.price})</span><button onclick="delOwnerProd(${i})" style="color:red;border:none;background:none;font-weight:800;">✖</button></div>`).join('');
-      const vidList = ownerData.videos.map((v, i) => `<div style="display:flex;justify-content:space-between;font-size:12px;background:#F8FAFC;padding:6px;border-radius:8px;margin-top:4px;"><span>${v.title}</span><button onclick="delOwnerVid(${i})" style="color:red;border:none;background:none;font-weight:800;">✖</button></div>`).join('');
+      const picList = ownerData.customPics.map((p, i) => `<div style="display:flex;justify-content:space-between;font-size:12px;background:#FFF;padding:6px;border-radius:8px;margin-top:4px;"><span>🎨 ${p.name}</span><button onclick="delOwnerPic(${i})" style="color:red;border:none;background:none;font-weight:800;">✖</button></div>`).join('');
+      const prodList = ownerData.products.map((p, i) => `<div style="display:flex;justify-content:space-between;font-size:12px;background:#FFF;padding:6px;border-radius:8px;margin-top:4px;"><span>${p.title} (${p.price})</span><button onclick="delOwnerProd(${i})" style="color:red;border:none;background:none;font-weight:800;">✖</button></div>`).join('');
+      const vidList = ownerData.videos.map((v, i) => `<div style="display:flex;justify-content:space-between;font-size:12px;background:#FFF;padding:6px;border-radius:8px;margin-top:4px;"><span>${v.title}</span><button onclick="delOwnerVid(${i})" style="color:red;border:none;background:none;font-weight:800;">✖</button></div>`).join('');
 
       document.getElementById('modalContent').innerHTML = `
         <h3 style="font-family:'Fredoka',sans-serif;font-size:20px;color:var(--primary);margin-bottom:8px;">👑 Owner Studio Control</h3>
+        <div style="text-align:left;background:#FDF2F8;padding:10px;border-radius:14px;border:2px solid #F9A8D4;margin-bottom:10px;">
+          <div style="font-weight:800;font-size:13px;margin-bottom:4px;">🎨 Add New Simple Coloring Picture</div>
+          <input id="ocName" class="input-box" style="padding:8px;font-size:13px;margin-bottom:6px;" placeholder="Picture Name (e.g. 🌸 Lotus)" />
+          <select id="ocShape" class="input-box" style="padding:8px;font-size:13px;margin-bottom:6px;">
+            <option value="star">⭐ Magic Star Template</option>
+            <option value="heart">💖 Cute Heart Template</option>
+            <option value="boat">⛵ Sailboat Template</option>
+            <option value="tree">🌳 Green Tree Template</option>
+          </select>
+          <button class="btn-3d btn-purple" style="padding:8px;font-size:13px;margin-bottom:4px;" onclick="addOwnerPic()">+ Add Simple Drawing</button>
+          ${picList}
+        </div>
         <div style="text-align:left;background:#FFFBEB;padding:10px;border-radius:14px;border:2px solid #FDE047;margin-bottom:10px;">
-          <div style="font-weight:800;font-size:13px;margin-bottom:4px;">🛍️ Add Product</div>
+          <div style="font-weight:800;font-size:13px;margin-bottom:4px;">🛍️ Add Store Product</div>
           <input id="opTitle" class="input-box" style="padding:8px;font-size:13px;margin-bottom:6px;" placeholder="Product Name..." />
           <input id="opPrice" class="input-box" style="padding:8px;font-size:13px;margin-bottom:6px;" placeholder="Price (e.g. ₹199)" />
           <input id="opLink" class="input-box" style="padding:8px;font-size:13px;margin-bottom:6px;" placeholder="Product Buy Link..." />
@@ -792,6 +1025,19 @@
       document.getElementById('infoModal').classList.remove('hidden');
     }
 
+    function addOwnerPic() {
+      const name = document.getElementById('ocName').value.trim(), shp = document.getElementById('ocShape').value;
+      if (!name) return alert('Enter drawing name!');
+      const templates = {
+        star: `<polygon data-n="2" onclick="fillPart(this)" points="150,55 178,118 245,125 195,172 208,240 150,206 92,240 105,172 55,125 122,118" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="1" onclick="fillPart(this)" cx="150" cy="155" r="28" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>`,
+        heart: `<path data-n="1" onclick="fillPart(this)" d="M150,245 C65,185 55,105 105,80 C130,68 150,92 150,110 C150,92 170,68 195,80 C245,105 235,185 150,245 Z" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="2" onclick="fillPart(this)" cx="150" cy="150" r="26" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>`,
+        boat: `<polygon data-n="1" onclick="fillPart(this)" points="150,60 150,175 80,175" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><polygon data-n="2" onclick="fillPart(this)" points="158,80 220,175 158,175" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><polygon data-n="3" onclick="fillPart(this)" points="65,185 235,185 205,235 95,235" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>`,
+        tree: `<rect data-n="5" onclick="fillPart(this)" x="132" y="185" width="36" height="68" rx="6" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="4" onclick="fillPart(this)" cx="150" cy="135" r="68" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="1" onclick="fillPart(this)" cx="128" cy="122" r="12" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/><circle data-n="1" onclick="fillPart(this)" cx="172" cy="145" r="12" fill="#FFF" stroke="#1E293B" stroke-width="3.5"/>`
+      };
+      ownerData.customPics.push({ name, svg: templates[shp] });
+      localStorage.setItem('cc_owner_data', JSON.stringify(ownerData)); openOwnerStudioDashboard();
+    }
+    function delOwnerPic(i) { ownerData.customPics.splice(i, 1); localStorage.setItem('cc_owner_data', JSON.stringify(ownerData)); openOwnerStudioDashboard(); }
     function addOwnerProd() {
       const title = document.getElementById('opTitle').value.trim(), price = document.getElementById('opPrice').value.trim(), link = document.getElementById('opLink').value.trim();
       if (!title || !link) return alert('Enter product name and link!');
@@ -811,7 +1057,6 @@
       localStorage.setItem('cc_owner_data', JSON.stringify(ownerData)); applyOwnerDataToSite(); alert('✅ AdSense Code Saved!');
     }
 
-    // INITIALIZE SAVED OWNER ITEMS ON LOAD
     applyOwnerDataToSite();
   </script>
 </body>
@@ -819,6 +1064,13 @@
 
 
 
+        
+        
+    
+
+      
   
-  
-  
+      
+      
+    
+    
