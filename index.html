@@ -359,17 +359,9 @@
 
     // CUTE PANDA VOICE (WEB SPEECH API) + DUOLINGO SOUND EFFECTS (WEB AUDIO)
     let soundEnabled = true, audioCtx = null;
-    function speakPanda(text, isHi) {
-      if (!soundEnabled || !('speechSynthesis' in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = isHi ? 'hi-IN' : 'en-US';
-        u.pitch = 1.38; u.rate = 1.05;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
-    }
-
+    
+function speakPanda() {}
+    
     function playTone(type) {
       if (!soundEnabled) return;
       try {
